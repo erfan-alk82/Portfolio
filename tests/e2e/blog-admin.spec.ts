@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { features } from "../../src/lib/features";
 
 /**
  * The publishing flow end to end, against a real database. The server under
@@ -12,6 +13,8 @@ import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 const username = process.env.E2E_ADMIN_USERNAME ?? "";
 const password = process.env.E2E_ADMIN_PASSWORD ?? "";
 const enabled = Boolean(process.env.DATABASE_URL && username && password);
+/** While the blog is switched off the admin still publishes, but no post is public. */
+const PUBLIC_BLOG_OFF = "The public blog is switched off (src/lib/features.ts)";
 
 // Short on purpose: with " | site name" the <title> stays under 30 characters, a visible warning.
 const faTitle = "آزمون";
@@ -140,7 +143,17 @@ test.describe("blog admin @desktop-only", () => {
     await expect(page.getByRole("button", { name: "Unpublish English" })).toBeVisible();
   });
 
+  test("a published post stays hidden while the blog is switched off", async ({ request }) => {
+    test.skip(features.blog, "The public blog is on");
+    for (const locale of ["fa", "en"] as const) {
+      expect((await request.get(`/${locale}/blog/${slug}`)).status()).toBe(404);
+      expect((await request.get(`/${locale}/feed.xml`)).status()).toBe(404);
+    }
+    expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/blog");
+  });
+
   test("the post appears on both blog indexes at once", async () => {
+    test.skip(!features.blog, PUBLIC_BLOG_OFF);
     await page.goto("/fa/blog");
     await expect(page.locator(`a[href="/fa/blog/${slug}"]`)).toHaveText(faTitle);
     await page.goto("/en/blog");
@@ -149,6 +162,7 @@ test.describe("blog admin @desktop-only", () => {
   });
 
   test("the post page carries canonical, hreflang and BlogPosting JSON-LD", async () => {
+    test.skip(!features.blog, PUBLIC_BLOG_OFF);
     await page.goto(`/en/blog/${slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(enTitle);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`/en/blog/${slug}$`));
@@ -175,6 +189,7 @@ test.describe("blog admin @desktop-only", () => {
   });
 
   test("the sitemap and the Persian feed list the post", async ({ request }) => {
+    test.skip(!features.blog, PUBLIC_BLOG_OFF);
     expect(await (await request.get("/sitemap.xml")).text()).toContain(`/fa/blog/${slug}</loc>`);
     expect(await (await request.get("/fa/feed.xml")).text()).toContain(`/fa/blog/${slug}</link>`);
   });
@@ -187,8 +202,10 @@ test.describe("blog admin @desktop-only", () => {
     await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByText("Saved.")).toBeVisible();
     await expectNotFound(page, `/en/blog/${slug}`, "en");
-    await page.goto(`/en/blog/${renamed}`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(enTitle);
+    if (features.blog) {
+      await page.goto(`/en/blog/${renamed}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(enTitle);
+    }
     slug = renamed;
   });
 
@@ -198,6 +215,7 @@ test.describe("blog admin @desktop-only", () => {
     await expect(page.getByText("The English version is back to draft.")).toBeVisible();
 
     await expectNotFound(page, `/en/blog/${slug}`, "en");
+    if (!features.blog) return;
     await page.goto(`/fa/blog/${slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(faTitle);
     await expect(page.locator('link[rel="alternate"][hreflang="fa"]')).toHaveCount(1);

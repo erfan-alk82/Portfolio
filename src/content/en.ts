@@ -312,6 +312,13 @@ export const en = {
     feedTitle: "Erfan Alikhani: writing",
     otherLanguage: "Read in Persian",
     loading: "Loading articles",
+    comingSoon: {
+      badge: "Coming soon",
+      title: "Articles are on the way",
+      body: "I'm preparing articles and technical notes on backend architecture with [[.NET]], event-driven systems and frontends in [[React]] and [[Next.js]]. They will be published here soon.",
+      metaTitle: "Blog: coming soon",
+      description: "Erfan Alikhani's technical writing on backend architecture, event-driven systems and frontend engineering is coming soon.",
+    },
   },
   notFound: {
     title: "This page isn't on the map",

@@ -2,6 +2,7 @@ import { getCopy } from "@/content";
 import { isLocale } from "@/i18n/config";
 import { buildRssFeed } from "@/lib/blog/rss";
 import { feedPath, postPath } from "@/lib/blog/seo";
+import { features } from "@/lib/features";
 import { plainText } from "@/lib/rich";
 import { siteUrl } from "@/lib/site";
 import { listPublished } from "@/server/blog/queries";
@@ -9,7 +10,8 @@ import { listPublished } from "@/server/blog/queries";
 /** RSS 2.0 per language: /fa/feed.xml and /en/feed.xml. Built per request from the cached post list. */
 export async function GET(_request: Request, { params }: RouteContext<"/[locale]/feed.xml">): Promise<Response> {
   const { locale } = await params;
-  if (!isLocale(locale)) return new Response("Not found", { status: 404 });
+  // No feed while the blog is switched off (lib/features.ts).
+  if (!isLocale(locale) || !features.blog) return new Response("Not found", { status: 404 });
   const copy = getCopy(locale);
   const list = await listPublished();
   // A failing database must not look like "no posts" to feed readers.

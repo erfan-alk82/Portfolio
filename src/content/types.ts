@@ -168,6 +168,8 @@ export interface BlogCopy {
   /** Link to the other language's version of a post. */
   otherLanguage: string;
   loading: string;
+  /** Shown instead of the blog while it is switched off (lib/features.ts). */
+  comingSoon: { badge: string; title: string; body: Rich; metaTitle: string; description: string };
 }
 
 export interface SiteCopy {

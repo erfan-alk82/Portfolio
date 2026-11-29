@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { getCopy, type SiteCopy } from "@/content";
 import { isLocale, type Locale } from "@/i18n/config";
 import { buildPostMetadata, postPath } from "@/lib/blog/seo";
+import { features } from "@/lib/features";
 import { siteUrl } from "@/lib/site";
 import { getPublishedPost } from "@/server/blog/queries";
 import { MarkdownBody } from "@/components/blog/MarkdownBody";
@@ -29,6 +30,7 @@ type Params = PageProps<"/[locale]/blog/[slug]">["params"];
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
+  if (!features.blog) return { robots: { index: false, follow: true } };
   const result = await getPublishedPost(slug, locale);
   const copy = getCopy(locale);
   if (result.status === "unavailable") return { title: copy.blog.metaTitle };
@@ -61,7 +63,8 @@ function PostUnavailable({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
 
 async function PostView({ params }: { params: Params }) {
   const { locale, slug } = await params;
-  if (!isLocale(locale)) notFound();
+  // The proxy already answers 404 while the blog is off; never read the database for it either.
+  if (!isLocale(locale) || !features.blog) notFound();
   const result = await getPublishedPost(slug, locale);
   const copy = getCopy(locale);
   if (result.status === "missing") notFound();

@@ -1,5 +1,6 @@
 import { isValidSlug } from "@/lib/blog/slug";
 import { caseStudies } from "@/content/profile";
+import { features } from "@/lib/features";
 
 const CASE_STUDY_SLUGS = new Set(caseStudies.map((study) => study.slug));
 
@@ -22,4 +23,15 @@ export function isMalformedBlogPath(pathname: string): boolean {
   const [, , section, slug, ...rest] = pathname.split("/");
   if (section !== "blog" || !slug) return false;
   return rest.some(Boolean) || !isValidSlug(slug);
+}
+
+/**
+ * True for any /{locale}/blog/{x} while the blog is switched off
+ * (lib/features.ts): posts are not public yet, so the proxy answers 404.
+ * The index itself stays and shows "coming soon".
+ */
+export function isHiddenBlogPost(pathname: string, blogEnabled: boolean = features.blog): boolean {
+  if (blogEnabled) return false;
+  const [, , section, slug] = pathname.split("/");
+  return section === "blog" && Boolean(slug);
 }

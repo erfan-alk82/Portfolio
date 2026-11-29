@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { NextRequest } from "next/server";
 import { getRedirectUrl, getRewrittenUrl, isRewrite, unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
+import { features } from "@/lib/features";
 import { config, proxy } from "@/proxy";
 
 function runs(url: string): boolean {
@@ -75,7 +76,9 @@ describe("proxy: locales", () => {
     expect(getRewrittenUrl(response)).toBe("https://example.com/en/not-found");
   });
 
-  test("a well-formed blog slug renders normally", () => {
-    expect(isRewrite(proxy(request("/fa/blog/event-driven-notes")))).toBe(false);
+  test("a well-formed blog slug renders only while the blog is public", () => {
+    // Off: the proxy answers 404 before the page streams (see lib/features.ts).
+    expect(isRewrite(proxy(request("/fa/blog/event-driven-notes")))).toBe(!features.blog);
+    expect(isRewrite(proxy(request("/fa/blog")))).toBe(false);
   });
 });

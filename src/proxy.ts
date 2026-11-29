@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, isLocale } from "@/i18n/config";
 import { pickLocale } from "@/i18n/negotiate";
-import { isMalformedBlogPath, isUnknownCaseStudy } from "@/i18n/routes";
+import { isHiddenBlogPost, isMalformedBlogPath, isUnknownCaseStudy } from "@/i18n/routes";
 
 /** Both spellings of the admin session cookie (see server/auth/session.ts). */
 const SESSION_COOKIES = ["__Host-admin_session", "admin_session"];
@@ -41,7 +41,7 @@ export function proxy(request: NextRequest): NextResponse {
   if (isLocale(firstSegment)) {
     // Streamed pages cannot change their status later; answer impossible URLs with the 404 page now.
     const response =
-      isUnknownCaseStudy(pathname) || isMalformedBlogPath(pathname)
+      isUnknownCaseStudy(pathname) || isMalformedBlogPath(pathname) || isHiddenBlogPost(pathname)
         ? NextResponse.rewrite(new URL(`/${firstSegment}/not-found`, request.url))
         : NextResponse.next();
     if (remembered !== firstSegment) {

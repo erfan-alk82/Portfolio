@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { getCopy } from "@/content";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { OPEN_GRAPH_LOCALE, blogJsonLd, feedPath } from "@/lib/blog/seo";
+import { features } from "@/lib/features";
 import { languageAlternates, siteUrl } from "@/lib/site";
+import { ComingSoon } from "@/components/blog/ComingSoon";
 import { PostList, PostListSkeleton } from "@/components/blog/PostList";
 import { RssLink } from "@/components/blog/RssLink";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -19,6 +21,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog">):
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const copy = getCopy(locale);
+  if (!features.blog) {
+    // A placeholder: reachable from the menu, but kept out of search results until posts exist.
+    return {
+      title: copy.blog.comingSoon.metaTitle,
+      description: copy.blog.comingSoon.description,
+      robots: { index: false, follow: true },
+    };
+  }
   const image = { url: `/og/${locale}.png`, width: 1200, height: 630, alt: copy.blog.metaTitle };
   return {
     title: copy.blog.metaTitle,
@@ -51,6 +61,20 @@ export default async function BlogIndexPage({ params }: PageProps<"/[locale]/blo
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const copy = getCopy(locale);
+
+  if (!features.blog) {
+    return (
+      <>
+        <SiteHeader locale={locale} copy={copy} path={PATH} />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <div className="mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28">
+            <ComingSoon locale={locale} copy={copy} />
+          </div>
+        </main>
+        <SiteFooter copy={copy} />
+      </>
+    );
+  }
 
   return (
     <>

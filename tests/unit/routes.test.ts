@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { allCaseStudies, caseStudies } from "@/content/profile";
-import { isMalformedBlogPath, isUnknownCaseStudy } from "@/i18n/routes";
+import { isHiddenBlogPost, isMalformedBlogPath, isUnknownCaseStudy } from "@/i18n/routes";
 
 describe("isUnknownCaseStudy", () => {
   test("enabled case studies are served and disabled ones are treated as unknown", () => {
@@ -48,5 +48,22 @@ describe("isMalformedBlogPath", () => {
   test("other sections are left alone", () => {
     expect(isMalformedBlogPath("/en/case-studies/Upper")).toBe(false);
     expect(isMalformedBlogPath("/en")).toBe(false);
+  });
+});
+
+describe("isHiddenBlogPost", () => {
+  test("while the blog is off, every post URL is hidden but the index stays", () => {
+    expect(isHiddenBlogPost("/fa/blog/event-driven-notes", false)).toBe(true);
+    expect(isHiddenBlogPost("/en/blog/a/b", false)).toBe(true);
+    expect(isHiddenBlogPost("/fa/blog", false)).toBe(false);
+    expect(isHiddenBlogPost("/fa/blog/", false)).toBe(false);
+  });
+
+  test("with the blog on, nothing is hidden", () => {
+    expect(isHiddenBlogPost("/fa/blog/event-driven-notes", true)).toBe(false);
+  });
+
+  test("other sections are left alone", () => {
+    expect(isHiddenBlogPost("/en/case-studies/geoinsight", false)).toBe(false);
   });
 });
