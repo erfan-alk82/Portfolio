@@ -239,6 +239,30 @@ test.describe("crawlers", () => {
     expect(body).toContain('hreflang="fa"');
   });
 
+  test("serves the favicon, Apple icon and web manifest that browsers and crawlers ask for", async ({ request }) => {
+    for (const [path, type] of [
+      ["/favicon.ico", "image/x-icon"],
+      ["/apple-icon.png", "image/png"],
+      ["/icons/icon-512.png", "image/png"],
+      ["/manifest.webmanifest", "application/manifest+json"],
+    ] as const) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      expect(response.headers()["content-type"], path).toContain(type);
+    }
+    const manifest = (await (await request.get("/manifest.webmanifest")).json()) as { icons: { src: string }[] };
+    for (const icon of manifest.icons) {
+      expect((await request.get(icon.src)).status(), icon.src).toBe(200);
+    }
+  });
+
+  test("home pages declare the website and link every icon", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="icon"]')).not.toHaveCount(0);
+  });
+
   test("robots allows crawling and points at the sitemap", async ({ request }) => {
     const body = await (await request.get("/robots.txt")).text();
     expect(body).toContain("Allow: /");

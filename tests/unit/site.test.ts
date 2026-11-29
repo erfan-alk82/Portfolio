@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { languageAlternates, resolveSiteUrl } from "@/lib/site";
+import { languageAlternates, resolveSiteUrl, searchVerification } from "@/lib/site";
 
 describe("resolveSiteUrl", () => {
   test("uses SITE_URL when it is set", () => {
@@ -47,5 +47,25 @@ describe("languageAlternates", () => {
       en: "https://erfan.dev/en",
       "x-default": "https://erfan.dev/fa",
     });
+  });
+});
+
+describe("searchVerification", () => {
+  test("is absent when no token is set", () => {
+    expect(searchVerification({})).toBeUndefined();
+    expect(searchVerification({ GOOGLE_SITE_VERIFICATION: "  " })).toBeUndefined();
+  });
+
+  test("maps Google and Bing tokens to their meta tags", () => {
+    expect(
+      searchVerification({ GOOGLE_SITE_VERIFICATION: " abc-DEF_123 ", BING_SITE_VERIFICATION: "0A1B2C" }),
+    ).toEqual({ google: "abc-DEF_123", other: { "msvalidate.01": "0A1B2C" } });
+    expect(searchVerification({ BING_SITE_VERIFICATION: "0A1B2C" })).toEqual({ other: { "msvalidate.01": "0A1B2C" } });
+  });
+
+  test("rejects a pasted meta tag instead of the bare token", () => {
+    expect(() =>
+      searchVerification({ GOOGLE_SITE_VERIFICATION: '<meta name="google-site-verification" content="abc" />' }),
+    ).toThrow(/token only/);
   });
 });

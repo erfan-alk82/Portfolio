@@ -45,7 +45,9 @@ for (const { locale, dir, name } of LOCALES) {
       );
       await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", new RegExp(`/og/${locale}\\.png$`));
       const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
-      expect(JSON.parse(jsonLd ?? "{}")).toMatchObject({ "@type": "ProfilePage", mainEntity: { "@type": "Person", name } });
+      const graph = (JSON.parse(jsonLd ?? "{}") as { "@graph": { "@type": string }[] })["@graph"];
+      expect(graph.find((node) => node["@type"] === "ProfilePage")).toMatchObject({ mainEntity: { "@type": "Person", name } });
+      expect(graph.find((node) => node["@type"] === "WebSite")).toMatchObject({ url: expect.stringMatching(/\/$/) });
     });
 
     test("serves its own social image", async ({ page, request }) => {

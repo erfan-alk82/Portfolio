@@ -34,6 +34,9 @@ WORKDIR /app
 # Canonical URLs, hreflang, the sitemap and social images are baked into the static
 # pages at build time, so the public origin must be known here (not at runtime).
 ARG SITE_URL
+# Optional search-engine ownership tokens, baked into the page <head> like SITE_URL.
+ARG GOOGLE_SITE_VERIFICATION=""
+ARG BING_SITE_VERIFICATION=""
 RUN test -n "$SITE_URL" || (echo "Build argument SITE_URL is required, e.g. --build-arg SITE_URL=https://example.com" >&2 && exit 1)
 ENV SITE_URL=$SITE_URL \
     NEXT_TELEMETRY_DISABLED=1

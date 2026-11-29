@@ -51,3 +51,35 @@ export function languageAlternates(base: URL, path = ""): Record<string, string>
   const entries = locales.map((locale) => [locale, new URL(`/${locale}${path}`, base).href]);
   return Object.fromEntries([...entries, ["x-default", new URL(`/${defaultLocale}${path}`, base).href]]);
 }
+
+interface VerificationEnv {
+  GOOGLE_SITE_VERIFICATION?: string;
+  BING_SITE_VERIFICATION?: string;
+}
+
+interface Verification {
+  google?: string;
+  other?: Record<string, string>;
+}
+
+const TOKEN = /^[\w-]+$/;
+
+function token(name: string, value: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  if (!trimmed) return undefined;
+  if (!TOKEN.test(trimmed)) {
+    throw new Error(`${name} must be the token only (the content="…" value), not the whole <meta> tag`);
+  }
+  return trimmed;
+}
+
+/**
+ * Ownership tokens for Google Search Console and Bing Webmaster Tools (HTML tag
+ * method), rendered as <meta> tags on every public page. Read at build time.
+ */
+export function searchVerification(env: VerificationEnv): Verification | undefined {
+  const google = token("GOOGLE_SITE_VERIFICATION", env.GOOGLE_SITE_VERIFICATION);
+  const bing = token("BING_SITE_VERIFICATION", env.BING_SITE_VERIFICATION);
+  if (!google && !bing) return undefined;
+  return { ...(google ? { google } : {}), ...(bing ? { other: { "msvalidate.01": bing } } : {}) };
+}

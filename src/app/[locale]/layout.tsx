@@ -7,7 +7,7 @@ import {
   locales,
   type Locale,
 } from "@/i18n/config";
-import { siteUrl } from "@/lib/site";
+import { searchVerification, siteUrl } from "@/lib/site";
 import { themeBootScript } from "@/lib/theme";
 import { fontVariables } from "../fonts";
 import "../globals.css";
@@ -25,6 +25,12 @@ export const viewport: Viewport = {
 };
 
 const OPEN_GRAPH_LOCALE: Record<Locale, string> = { fa: "fa_IR", en: "en_US" };
+
+// Search Console / Bing Webmaster ownership tags (set the env vars in the build environment).
+const verification = searchVerification({
+  GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,
+  BING_SITE_VERIFICATION: process.env.BING_SITE_VERIFICATION,
+});
 
 export async function generateMetadata({
   params,
@@ -67,6 +73,7 @@ export async function generateMetadata({
       images: [image],
     },
     formatDetection: { telephone: false, email: false, address: false },
+    verification,
   };
 }
 

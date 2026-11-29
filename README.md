@@ -182,6 +182,7 @@ recommends; the app already sends HSTS and the other security headers.
 | Variable   | Required                   | Purpose                                                                                                                          |
 | ---------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `SITE_URL` | Yes, for production builds | Public origin for canonical URLs, hreflang, the sitemap and social images. On Vercel, the production host is used if it is unset. |
+| `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | Optional (build time) | Ownership tokens for Google Search Console and Bing Webmaster Tools (the HTML-tag method): paste only the `content` value. See “Search engines”. |
 | `DATABASE_URL` | For the blog (runtime) | PostgreSQL connection string. Unset: the blog shows a "not available" message and the admin is off. |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET` | For the admin (runtime) | Sign-in; see “Admin password”. |
 | `TRUST_PROXY` | Self-hosted, optional | `1` behind a reverse proxy that overwrites `X-Forwarded-For`. |
@@ -190,6 +191,21 @@ recommends; the app already sends HSTS and the other security headers.
 
 Copy `.env.example` to `.env.local` for local builds. A production build without a public
 URL fails on purpose, so localhost URLs can never be indexed.
+
+## Search engines
+
+After the first production deploy:
+
+1. **Google Search Console** → Add property → *URL prefix* → `https://erfanalikhani.vercel.app/`
+   → *HTML tag*. Copy only the `content="…"` value into a Vercel **Production** environment
+   variable `GOOGLE_SITE_VERIFICATION`, redeploy, then press *Verify*.
+2. In Search Console, submit `sitemap.xml` and use *URL inspection* → *Request indexing*
+   for `/fa` and `/en`.
+3. **Bing Webmaster Tools** can import the verified Search Console site; otherwise use
+   `BING_SITE_VERIFICATION` the same way. Bing also feeds DuckDuckGo and others.
+
+The tokens are read at build time; a value that is not a bare token fails the build.
+For Docker, pass them as build arguments like `SITE_URL`.
 
 ## Where things live
 
