@@ -2,8 +2,8 @@ import type { SiteCopy } from "./types";
 
 export const fa = {
   meta: {
-    title: "عرفان علیخانی | توسعه‌دهنده فول‌استک ‎.NET و React",
-    description: "توسعه‌دهنده فول‌استک در تهران از ۱۴۰۰؛ ASP.NET Core، React و Next.js، میکروسرویس‌های رویدادمحور و نرم‌افزارهای مکانی، مالی و تولیدی.",
+    title: "عرفان علیخانی | برنامه‌نویس فول‌استک ‎.NET و React",
+    description: "برنامه‌نویس و توسعه‌دهنده فول‌استک در تهران از ۱۴۰۰؛ ASP.NET Core، React و Next.js، میکروسرویس‌های رویدادمحور و نرم‌افزارهای مکانی، مالی و تولیدی.",
     siteName: "عرفان علیخانی",
   },
   nav: {

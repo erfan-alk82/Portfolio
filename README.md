@@ -207,6 +207,17 @@ After the first production deploy:
 The tokens are read at build time; a value that is not a bare token fails the build.
 For Docker, pass them as build arguments like `SITE_URL`.
 
+### Moving to your own domain
+
+Search engines treat a new host as a new site, so move early and keep the old address redirecting:
+
+1. Add the domain in Vercel → *Settings* → *Domains* and make it the primary domain.
+2. In the same screen, set `erfanalikhani.vercel.app` to **redirect (308)** to the new domain.
+3. Change `SITE_URL` (Vercel env var and the `PRODUCTION_URL` repository variable) to the
+   new origin and redeploy; canonicals, hreflang, the sitemap and social images follow it.
+4. In Search Console, add the new property, then use *Settings* → *Change of address*
+   from the old one, and submit the new `sitemap.xml`.
+
 ## Where things live
 
 ```
