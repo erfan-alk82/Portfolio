@@ -25,6 +25,7 @@ interface Cv {
     social_networks: { network: string; username: string }[];
     sections: {
       experience: CvEntry[];
+      open_source: CvEntry[];
       selected_projects: CvEntry[];
       education: CvEntry[];
       languages: { label: string; details: string }[];
@@ -64,9 +65,10 @@ describe("CV and website stay in sync", () => {
   });
 
   test("dated projects have the same period in both", () => {
+    const cvProjects = [...cv.sections.open_source, ...cv.sections.selected_projects];
     for (const project of projects.filter((p) => p.period)) {
-      const label = project.name ?? project.company;
-      const entry = cv.sections.selected_projects.find((e) => mentions(e.name ?? "", label));
+      const label = project.name ?? project.company ?? project.id;
+      const entry = cvProjects.find((e) => mentions(e.name ?? "", label));
       expect(entry, `${label} missing from cv/erfan.yaml`).toBeDefined();
       const [start, end] = (entry?.date ?? "").split(" to ");
       expect(start, label).toBe(project.period?.start);

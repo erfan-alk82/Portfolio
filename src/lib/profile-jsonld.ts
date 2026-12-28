@@ -4,7 +4,7 @@ import { plainText } from "@/lib/rich";
 
 const LOCALITY: Record<Locale, string> = { fa: "تهران", en: "Tehran" };
 
-const KNOWS_ABOUT = ["ASP.NET Core", "C#", "React", "Next.js", "Microservices", "Kafka", "Elasticsearch", "GIS"];
+const KNOWS_ABOUT = ["Multi-agent systems", "Large language models", "Model Context Protocol", "Python", "ASP.NET Core", "C#", "React", "Next.js", "Microservices", "Kafka", "Elasticsearch", "GIS"];
 
 /**
  * Structured data for a home page: the WebSite (its name is what search engines

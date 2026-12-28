@@ -9,9 +9,9 @@ export type SectionId = "about" | "experience" | "skills" | "projects" | "educat
 export type NavSectionId = Exclude<SectionId, "education">;
 
 export type JobId = "sisootech" | "dinamotor" | "pantrylab" | "nadinsoft" | "unitedtech";
-export type ProjectId = "geoinsight" | "pantrylab" | "factory" | "samin" | "csharp-framework";
+export type ProjectId = "agentforge" | "geoinsight" | "pantrylab" | "factory" | "samin" | "csharp-framework";
 export type Employment = "full-time" | "part-time";
-export type ProjectLinkKind = "website" | "appStore" | "googlePlay";
+export type ProjectLinkKind = "github" | "website" | "appStore" | "googlePlay";
 export type CaseStudyId = "geoinsight" | "factory";
 export type SpokenLanguage = "fa" | "en";
 export type LanguageLevel = "native" | "intermediate";
@@ -22,7 +22,7 @@ export interface SpokenLanguageFacts {
   /** Label used in cv/erfan.yaml, checked by tests/unit/cv-sync.test.ts. */
   cvLabel: string;
 }
-export type SkillGroupId = "backend" | "frontend" | "mobile" | "data" | "devops" | "architecture";
+export type SkillGroupId = "ai" | "backend" | "frontend" | "mobile" | "data" | "devops" | "architecture";
 export type NdviClass = "bare" | "sparse" | "moderate" | "healthy" | "dense";
 
 /** A dated step inside one employer, e.g. junior → mid-level → full-stack. */
@@ -53,7 +53,8 @@ export interface ProjectFacts {
   id: ProjectId;
   /** Product name in Latin script; when absent, ProjectCopy.name is used. */
   name?: string;
-  company: string;
+  /** Omitted for the owner's own open-source work. */
+  company?: string;
   /** Omitted when the owner has not given project dates. */
   period?: StepFacts;
   stack: readonly string[];
@@ -77,6 +78,8 @@ export interface ProjectCopy {
   name?: Rich;
   kind: Rich;
   description: Rich;
+  /** Only shown for the lead project. */
+  highlights?: readonly Rich[];
 }
 
 export interface SkillGroupCopy {
@@ -210,6 +213,8 @@ export interface SiteCopy {
   projects: {
     title: string;
     stackLabel: string;
+    /** Shown where other projects name their company. */
+    openSource: string;
     items: Record<ProjectId, ProjectCopy>;
     links: Record<ProjectLinkKind, string>;
     opensInNewTab: string;

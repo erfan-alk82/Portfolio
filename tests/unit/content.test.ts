@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { getCopy, jobs, profile, projects, skillGroupOrder } from "@/content";
+import type { ProjectCopy } from "@/content/types";
 import { locales } from "@/i18n/config";
 import { formatPeriod } from "@/lib/dates";
 
@@ -17,8 +18,9 @@ function persianRichStrings(): string[] {
     fa.experience.stepsLabel,
     ...Object.values(fa.projects.links),
     ...Object.values(fa.skills.groups).flatMap((g) => [g.label, ...g.items]),
-    ...Object.values(fa.projects.items).flatMap((p) => [p.kind, p.description, p.name ?? ""]),
+    ...Object.values(fa.projects.items).flatMap((p) => [p.kind, p.description, p.name ?? "", ...(p.highlights ?? [])]),
     fa.projects.confidential,
+    fa.projects.openSource,
     fa.contact.lead,
     ...Object.values(fa.caseStudies.items).flatMap((c) => [
       c.title,
@@ -53,6 +55,13 @@ describe("bilingual content", () => {
   test("every skill group lists the same number of items in both languages", () => {
     for (const id of skillGroupOrder) {
       expect(fa.skills.groups[id].items.length).toBe(en.skills.groups[id].items.length);
+    }
+  });
+
+  test("every project has the same number of highlights in both languages", () => {
+    for (const { id } of projects) {
+      const count = (items: Partial<Record<typeof id, ProjectCopy>>) => items[id]?.highlights?.length ?? 0;
+      expect(count(fa.projects.items), id).toBe(count(en.projects.items));
     }
   });
 

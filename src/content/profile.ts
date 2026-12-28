@@ -20,7 +20,7 @@ export const profile = {
   /** First professional role (United Techies), used for "since 2021". */
   careerStart: "2021-08",
   /** Month the content was last updated; open-ended roles are drawn up to here. */
-  asOf: "2026-11",
+  asOf: "2026-12",
 } as const;
 
 export const languages: readonly SpokenLanguageFacts[] = [
@@ -81,7 +81,15 @@ export const jobs: readonly JobFacts[] = [
   },
 ];
 
+/** The first project leads the section with its highlights; the second is featured with the NDVI raster. */
 export const projects: readonly ProjectFacts[] = [
+  {
+    id: "agentforge",
+    name: "AgentForge",
+    period: { start: "2026-12", end: null },
+    stack: ["Python", "FastAPI", "React", "TypeScript", "Rust", "SQLite", "Docker"],
+    links: [{ kind: "github", url: "https://github.com/erfan-alk82/AgentForge" }],
+  },
   {
     id: "geoinsight",
     name: "GeoInsight",
@@ -125,6 +133,7 @@ export const allCaseStudies: readonly CaseStudyFacts[] = [
 export const caseStudies: readonly CaseStudyFacts[] = allCaseStudies.filter((study) => study.enabled);
 
 export const skillGroupOrder: readonly SkillGroupId[] = [
+  "ai",
   "backend",
   "frontend",
   "mobile",

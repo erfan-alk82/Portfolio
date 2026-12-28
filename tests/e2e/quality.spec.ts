@@ -123,11 +123,11 @@ test.describe("contact", () => {
 
 test.describe("career data", () => {
   for (const locale of LOCALES) {
-    test(`/${locale} lists five roles, Nadin Soft steps and PantryLab store links`, async ({ page }) => {
+    test(`/${locale} lists five roles, Nadin Soft steps, AgentForge and PantryLab links`, async ({ page }) => {
       await page.goto(`/${locale}`);
       await expect(page.locator("#experience > ol > li")).toHaveCount(5);
       await expect(page.locator("#experience ol ol li")).toHaveCount(3);
-      for (const host of ["pantrylab.net", "apps.apple.com", "play.google.com"]) {
+      for (const host of ["github.com/erfan-alk82/AgentForge", "pantrylab.net", "apps.apple.com", "play.google.com"]) {
         await expect(page.locator(`#projects a[href*="${host}"]`)).toHaveCount(1);
       }
       await expect(page.locator(`#experience a[href*="linkedin.com/company/dinamotor-software"]`)).toHaveCount(1);
@@ -217,6 +217,16 @@ test.describe("routing edges", () => {
     expect(response.status()).toBe(307);
     expect(response.headers()["cache-control"]).toContain("no-store");
     expect(response.headers()["vary"]).toContain("Accept-Language");
+  });
+
+  test("Persian project details start at the right edge, Latin company names included", async ({ page }) => {
+    await page.goto("/fa");
+    const edges = await page.evaluate(() => {
+      const period = document.querySelector('article[aria-labelledby="project-featured"] [data-period]') as HTMLElement;
+      const company = period.previousElementSibling as HTMLElement;
+      return [period, company].map((el) => el.getBoundingClientRect().right);
+    });
+    expect(Math.abs(edges[0] - edges[1])).toBeLessThan(1);
   });
 
   test("Latin terms inside Persian are tagged as English for screen readers", async ({ page }) => {

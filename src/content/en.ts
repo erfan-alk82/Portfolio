@@ -2,8 +2,8 @@ import type { SiteCopy } from "./types";
 
 export const en = {
   meta: {
-    title: "Erfan Alikhani, full-stack developer (.NET & React)",
-    description: "Full-stack developer in Tehran since 2021: ASP.NET Core, React and Next.js, event-driven microservices, and geospatial, financial and manufacturing software.",
+    title: "Erfan Alikhani, AI systems engineer & full-stack developer",
+    description: "AI systems engineer and full-stack developer in Tehran. Creator of AgentForge, an open-source multi-agent platform. Python, ASP.NET Core, React and Next.js.",
     siteName: "Erfan Alikhani",
   },
   nav: {
@@ -22,8 +22,8 @@ export const en = {
   theme: { label: "Night map" },
   hero: {
     name: "Erfan Alikhani",
-    role: "Full-stack developer, [[.NET]] & [[React]]",
-    lead: "I build the services and interfaces behind data-heavy products, from satellite-based land analytics to factory production lines and financial institutions. I aim for software that stays reliable and easy to change.",
+    role: "AI systems engineer & full-stack developer",
+    lead: "I build AI agent systems, and the services and interfaces behind data-heavy products, from multi-agent orchestration to satellite-based land analytics and factory production lines. I aim for software that stays reliable and easy to change.",
     location: "Tehran, Iran",
     coordinates: "35.7575° N, 51.4100° E",
     primaryAction: "Get in touch",
@@ -36,8 +36,9 @@ export const en = {
   about: {
     title: "About",
     paragraphs: [
+      "I now focus on AI systems engineering: the software around language models that makes agents useful and safe to run. I'm building [[AgentForge]], an open-source, local-first platform where teams of AI agents plan, carry out and review work, and where file changes and commands wait for a person's approval by default.",
       "I started in 2021 as a frontend developer at United Techies, building responsive interfaces with [[React]], [[Next.js]] and [[TypeScript]]. At Nadin Soft I grew from junior to mid-level frontend developer, then moved into full-stack work with [[.NET]] and backend architecture, and the backend became the center of what I do.",
-      "Today I design microservices with [[ASP.NET Core]] and [[C#]], using event-driven architecture, [[CQRS]] and API gateways, with [[Kafka]], [[Redis]], [[Elasticsearch]] and [[SQL Server]] for messaging, caching, search and storage. On the frontend I work with [[React]], [[Next.js]] and [[Vue]], and I have shipped cross-platform mobile apps with [[React Native]] and [[Expo]].",
+      "At [[Sisootech]] I design microservices with [[ASP.NET Core]] and [[C#]], using event-driven architecture, [[CQRS]] and API gateways, with [[Kafka]], [[Redis]], [[Elasticsearch]] and [[SQL Server]] for messaging, caching, search and storage. On the frontend I work with [[React]], [[Next.js]] and [[Vue]], and I have shipped cross-platform mobile apps with [[React Native]] and [[Expo]].",
       "Alongside my full-time roles I led front-end work part-time at Dinamotor, on software that runs factory production lines, and built PantryLab's web and mobile apps remotely for a team in Amsterdam. Across GIS, finance, manufacturing and consumer apps, I aim for maintainable code, reliable systems and close collaboration from design through deployment.",
     ],
     facts: [
@@ -118,9 +119,13 @@ export const en = {
     title: "Skills",
     intro: "The tools and practices I use, grouped by where they sit in a system.",
     groups: {
+      ai: {
+        label: "AI systems",
+        items: ["Multi-agent orchestration", "LLM integration", "Tool calling", "Model Context Protocol (MCP)", "Human-in-the-loop approvals", "Agent memory", "Model routing", "LLM evaluation", "Ollama"],
+      },
       backend: {
         label: "Backend",
-        items: ["[[C#]]", "[[.NET]]", "[[ASP.NET Core]]", "[[ASP.NET Web API]]", "[[CQRS]]", "Ocelot", "AutoMapper", "Microservices", "Event-driven architecture"],
+        items: ["[[C#]]", "[[.NET]]", "[[ASP.NET Core]]", "[[ASP.NET Web API]]", "Python", "FastAPI", "[[CQRS]]", "Ocelot", "AutoMapper", "Microservices", "Event-driven architecture"],
       },
       frontend: {
         label: "Frontend",
@@ -141,7 +146,20 @@ export const en = {
   projects: {
     title: "Selected projects",
     stackLabel: "Built with",
+    openSource: "Open source, MIT license",
     items: {
+      agentforge: {
+        kind: "Multi-agent AI orchestration platform",
+        description:
+          "An open-source, local-first platform for building and orchestrating teams of AI agents. I created and maintain it. It is a v0.1 preview in active development.",
+        highlights: [
+          "Workflows with planner, executor and reviewer agents, task delegation, parallel branches and a visual graph editor.",
+          "One model layer for OpenAI-compatible APIs, Anthropic and local models through Ollama, with model routing and token and cost budgets.",
+          "File changes, shell commands and GitHub actions wait for human approval by default, and an audit log records what agents did.",
+          "Workspace memory, tools from MCP servers, and an evaluation harness that compares models on success, cost and time.",
+          "Optional Rust search, measured 5 to 6.5 times faster than Python on full scans with rare matches.",
+        ],
+      },
       geoinsight: {
         kind: "Enterprise GIS platform",
         description:
@@ -168,7 +186,7 @@ export const en = {
         description: "A shared foundation for company projects, designed and built to make them more consistent and easier to maintain.",
       },
     },
-    links: { website: "Website", appStore: "App Store", googlePlay: "Google Play" },
+    links: { github: "GitHub", website: "Website", appStore: "App Store", googlePlay: "Google Play" },
     opensInNewTab: "opens in a new tab",
     rasterCaption: "Illustrative raster in an NDVI color ramp. Not project data.",
     rasterClasses: {
@@ -291,7 +309,7 @@ export const en = {
   },
   footer: {
     backToTop: "Back to top",
-    note: "Erfan Alikhani, full-stack developer in Tehran",
+    note: "Erfan Alikhani, AI systems engineer in Tehran",
   },
   blog: {
     title: "Writing",

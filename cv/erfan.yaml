@@ -1,6 +1,6 @@
 cv:
   name: Erfan Alikhani
-  headline: Full-Stack Developer | .NET & React
+  headline: AI Systems Engineer | Full-Stack Developer
   location: Tehran, Iran
   email: erfanalikhani6@gmail.com
   phone: "+989365833763"
@@ -15,18 +15,47 @@ cv:
   sections:
     professional_summary:
       - >-
-        Full-Stack Developer with over five years of experience building web and
-        mobile applications, enterprise platforms, and backend services.
-        Specialized in ASP.NET Core, C#, microservices, distributed systems,
-        and modern frontend development with React, Next.js, TypeScript, and
-        React Native. Experienced in event-driven architecture, CQRS, Clean
-        Architecture, API gateways, search systems, and data-intensive
-        applications using Kafka, Redis, Elasticsearch, and SQL Server.
-        Background includes enterprise GIS, financial management systems,
-        factory production management, and AI-powered consumer applications,
-        including leading a front-end team. Focused on maintainable software,
-        system reliability, and collaborative delivery from design through
-        deployment.
+        AI Systems Engineer with a full-stack background and over five years of
+        experience building web and mobile applications, enterprise platforms,
+        and backend services. Creator of AgentForge, an open-source, local-first
+        platform for orchestrating teams of AI agents, built with Python,
+        FastAPI, React, and Rust. Brings a distributed-systems background to AI
+        engineering: ASP.NET Core microservices, event-driven architecture,
+        CQRS, and search and data systems with Kafka, Redis, Elasticsearch, and
+        SQL Server, across enterprise GIS, finance, factory production, and
+        AI-powered consumer applications. Focused on AI systems that are
+        observable, safe to operate, and maintainable.
+
+    open_source:
+      - name: "AgentForge - Multi-Agent AI Orchestration Platform"
+        date: "2026-12 to Present"
+        summary: >-
+          Creator and maintainer. MIT license, v0.1 preview.
+          [github.com/erfan-alk82/AgentForge](https://github.com/erfan-alk82/AgentForge)
+        highlights:
+          - >-
+            Building a local-first platform that coordinates teams of AI agents,
+            with a Python and FastAPI backend, a React and TypeScript console,
+            and optional Rust accelerators exposed through PyO3.
+          - >-
+            Multi-agent workflows with planner, executor, and reviewer roles,
+            task delegation, parallel branches, a visual graph editor, and live
+            run streaming over Server-Sent Events.
+          - >-
+            Provider-neutral model layer for OpenAI-compatible APIs, Anthropic,
+            and local models through Ollama, with model routing, tier
+            escalation, and token and cost budgets.
+          - >-
+            Human-in-the-loop safety: file changes, shell commands, and GitHub
+            actions need approval by default, with per-tool permissions for MCP
+            servers, command rules, and an audit log.
+          - >-
+            Persistent workspace memory for agents, and an evaluation harness
+            that compares models on success, cost, and time.
+          - >-
+            Rust workspace search measured 5 to 6.5 times faster than the Python
+            engine on rare-match full scans, with tests that keep both engines'
+            results identical.
 
     experience:
       - company: Sisootech
@@ -124,8 +153,10 @@ cv:
             development, and frontend state management.
 
     technical_skills:
+      - label: AI Systems
+        details: Multi-Agent Orchestration, LLM Integration, Tool Calling, Model Context Protocol (MCP), Human-in-the-Loop Approvals, Agent Memory, Model Routing, LLM Evaluation, Ollama
       - label: Backend Development
-        details: C#, .NET, ASP.NET Core, ASP.NET Web API, CQRS, Ocelot, AutoMapper, Microservices, Event-Driven Architecture
+        details: C#, .NET, ASP.NET Core, ASP.NET Web API, Python, FastAPI, CQRS, Ocelot, AutoMapper, Microservices, Event-Driven Architecture
       - label: Frontend Development
         details: JavaScript, TypeScript, React, Next.js, Vue, Vite, TanStack, Zustand, Material UI (MUI)
       - label: Mobile Development

@@ -20,6 +20,17 @@ function LegendSymbol({ group }: { group: SkillGroupId }) {
     strokeLinecap: "round" as const,
   };
   const symbols: Record<SkillGroupId, ReactNode> = {
+    ai: (
+      <g stroke="var(--color-signal)" {...common} strokeWidth={1.5}>
+        <path d="M6 8 20 3 34 8 20 13Z" />
+        <g fill="var(--color-signal)" stroke="none">
+          <circle cx="6" cy="8" r="2.5" />
+          <circle cx="20" cy="3" r="2.5" />
+          <circle cx="34" cy="8" r="2.5" />
+          <circle cx="20" cy="13" r="2.5" />
+        </g>
+      </g>
+    ),
     backend: (
       <path d="M2 8h36" stroke="var(--color-ink)" {...common} strokeWidth={4} />
     ),
@@ -92,7 +103,8 @@ export function Skills({ locale, copy }: Props) {
         {skillGroupOrder.map((id) => {
           const group = skills.groups[id];
           return (
-            <li key={id} className="border-t border-rule py-7">
+            // The current focus gets a full row; the other six fill the grid evenly.
+            <li key={id} className={`border-t border-rule py-7 ${id === "ai" ? "sm:col-span-2 lg:col-span-3" : ""}`}>
               <h3 className="flex items-center gap-4 text-lg font-bold text-ink">
                 <LegendSymbol group={id} />
                 <span>

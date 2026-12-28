@@ -37,23 +37,31 @@ function ProjectName({
   return <Rich text={copy.items[project.id].name ?? ""} />;
 }
 
-/** Company, plus the period when the owner has given one. */
+/** Company (or "open source"), plus the period when the owner has given one. */
 function ProjectMeta({
   project,
+  copy,
   locale,
   alignEnd = true,
 }: {
   project: ProjectFacts;
+  copy: ProjectCopyBlock;
   locale: Locale;
   alignEnd?: boolean;
 }) {
   return (
     <p
-      className={`flex flex-col gap-0.5 text-sm ${alignEnd ? "md:items-end md:text-end" : ""}`}
+      className={`flex flex-col items-start gap-0.5 text-sm ${alignEnd ? "md:items-end md:text-end" : ""}`}
     >
-      <bdi dir="ltr" lang="en" className="text-ink-soft">
-        {project.company}
-      </bdi>
+      {project.company ? (
+        <bdi dir="ltr" lang="en" className="text-ink-soft">
+          {project.company}
+        </bdi>
+      ) : (
+        <span className="text-ink-soft">
+          <Rich text={copy.openSource} />
+        </span>
+      )}
       {project.period ? (
         <span data-period className="font-semibold text-contour-strong">
           {formatPeriod(locale, project.period.start, project.period.end)}
@@ -158,15 +166,66 @@ function ProjectRow({
         <ProjectLinks project={project} copy={copy} />
         <CaseStudyLink project={project} locale={locale} label={readMore} />
       </div>
-      <ProjectMeta project={project} locale={locale} />
+      <ProjectMeta project={project} copy={copy} locale={locale} />
     </li>
+  );
+}
+
+/** The project that leads the section: what it is on one side, what it does on the other. */
+function LeadProject({
+  project,
+  locale,
+  copy,
+}: {
+  project: ProjectFacts;
+  locale: Locale;
+  copy: ProjectCopyBlock;
+}) {
+  const item = copy.items[project.id];
+  return (
+    <article
+      className="mt-14 grid gap-10 border-b border-rule pb-16 lg:grid-cols-12 lg:gap-12"
+      aria-labelledby="project-lead"
+    >
+      <div className="flex flex-col gap-4 lg:col-span-5">
+        <p className="text-sm font-semibold text-hydro">
+          <Rich text={item.kind} />
+        </p>
+        <h3
+          id="project-lead"
+          className="display text-5xl font-extrabold text-ink sm:text-6xl"
+        >
+          <ProjectName project={project} copy={copy} />
+        </h3>
+        <ProjectMeta project={project} copy={copy} locale={locale} alignEnd={false} />
+        <ProjectLinks project={project} copy={copy} />
+      </div>
+      <div className="flex flex-col gap-6 lg:col-span-7">
+        <p className="measure text-lg">
+          <Rich text={item.description} />
+        </p>
+        <ul className="measure flex list-disc flex-col gap-2 ps-5 marker:text-signal">
+          {item.highlights?.map((highlight) => (
+            <li key={highlight}>
+              <Rich text={highlight} />
+            </li>
+          ))}
+        </ul>
+        <StackLine
+          label={copy.stackLabel}
+          stack={project.stack}
+          separator={locale === "fa" ? "، " : ", "}
+        />
+      </div>
+    </article>
   );
 }
 
 export function Projects({ locale, copy }: Props) {
   const { projects: text } = copy;
   const separator = locale === "fa" ? "، " : ", ";
-  const [featured, ...others] = projects as readonly [
+  const [lead, featured, ...others] = projects as readonly [
+    ProjectFacts,
     ProjectFacts,
     ...ProjectFacts[],
   ];
@@ -179,6 +238,8 @@ export function Projects({ locale, copy }: Props) {
       className="border-t border-ink py-20 lg:py-28"
     >
       <SectionHeading id="projects-title">{text.title}</SectionHeading>
+
+      <LeadProject project={lead} locale={locale} copy={text} />
 
       <article
         className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12"
@@ -194,7 +255,7 @@ export function Projects({ locale, copy }: Props) {
           >
             <ProjectName project={featured} copy={text} />
           </h3>
-          <ProjectMeta project={featured} locale={locale} alignEnd={false} />
+          <ProjectMeta project={featured} copy={text} locale={locale} alignEnd={false} />
           <p className="measure text-lg">
             <Rich text={featuredCopy.description} />
           </p>
