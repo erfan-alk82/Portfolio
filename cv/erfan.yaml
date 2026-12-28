@@ -1,6 +1,6 @@
 cv:
   name: Erfan Alikhani
-  headline: AI Systems Engineer | Full-Stack Developer
+  headline: AI Systems Engineer | Software Engineer
   location: Tehran, Iran
   email: erfanalikhani6@gmail.com
   phone: "+989365833763"
@@ -15,7 +15,7 @@ cv:
   sections:
     professional_summary:
       - >-
-        AI Systems Engineer with a full-stack background and over five years of
+        AI Systems Engineer and Software Engineer with over five years of
         experience building web and mobile applications, enterprise platforms,
         and backend services. Creator of AgentForge, an open-source, local-first
         platform for orchestrating teams of AI agents, built with Python,
@@ -59,7 +59,7 @@ cv:
 
     experience:
       - company: Sisootech
-        position: Full Stack Engineer
+        position: Software Engineer
         location: Tehran, Iran (On-site)
         start_date: "2025-08"
         end_date: present
@@ -115,7 +115,7 @@ cv:
             and warehouse.
 
       - company: Nadin Soft
-        position: Full-Stack Developer (from Junior Frontend Developer)
+        position: Software Engineer (from Junior Frontend Developer)
         location: Tehran, Iran
         start_date: "2023-06"
         end_date: "2025-07"
@@ -123,7 +123,7 @@ cv:
           - >-
             Progressed from Junior Frontend Developer (Jun 2023) to Mid-level
             Frontend Developer working with TypeScript, React, and Vue, and to
-            Full-Stack Developer (Oct 2024 – Jul 2025) with ASP.NET Web API and
+            Software Engineer (Oct 2024 – Jul 2025) with ASP.NET Web API and
             Clean Architecture.
           - >-
             Contributed to Samin, an integrated management system for

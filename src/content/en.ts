@@ -2,8 +2,8 @@ import type { SiteCopy } from "./types";
 
 export const en = {
   meta: {
-    title: "Erfan Alikhani, AI systems engineer & full-stack developer",
-    description: "AI systems engineer and full-stack developer in Tehran. Creator of AgentForge, an open-source multi-agent platform. Python, ASP.NET Core, React and Next.js.",
+    title: "Erfan Alikhani, AI systems engineer & software engineer",
+    description: "AI systems engineer and software engineer in Tehran. Creator of AgentForge, an open-source multi-agent platform. Python, ASP.NET Core, React and Next.js.",
     siteName: "Erfan Alikhani",
   },
   nav: {
@@ -22,7 +22,7 @@ export const en = {
   theme: { label: "Night map" },
   hero: {
     name: "Erfan Alikhani",
-    role: "AI systems engineer & full-stack developer",
+    role: "AI systems engineer & software engineer",
     lead: "I build AI agent systems, and the services and interfaces behind data-heavy products, from multi-agent orchestration to satellite-based land analytics and factory production lines. I aim for software that stays reliable and easy to change.",
     location: "Tehran, Iran",
     coordinates: "35.7575° N, 51.4100° E",
@@ -43,7 +43,7 @@ export const en = {
     ],
     facts: [
       { label: "Based in", value: "Tehran, Iran" },
-      { label: "Currently", value: "Full-stack engineer at [[Sisootech]]" },
+      { label: "Currently", value: "Software engineer at [[Sisootech]]" },
       { label: "Working since", value: "2021" },
       { label: "Education", value: "Bachelor's in Computer Engineering" },
     ],
@@ -66,7 +66,7 @@ export const en = {
     onLinkedIn: "on LinkedIn",
     jobs: {
       sisootech: {
-        role: "Full-stack engineer",
+        role: "Software engineer",
         location: "Tehran, Iran",
         highlights: [
           "Develop and maintain GeoInsight, an enterprise GIS and geospatial analytics platform for land assessment and environmental monitoring.",
@@ -94,9 +94,9 @@ export const en = {
         ],
       },
       nadinsoft: {
-        role: "Frontend to full-stack developer",
+        role: "Frontend developer to software engineer",
         location: "Tehran, Iran",
-        steps: ["Full-stack developer", "Mid-level frontend developer ([[TypeScript]], [[React]], [[Vue]])", "Junior frontend developer ([[TypeScript]], [[React]], [[Vue]])"],
+        steps: ["Software engineer", "Mid-level frontend developer ([[TypeScript]], [[React]], [[Vue]])", "Junior frontend developer ([[TypeScript]], [[React]], [[Vue]])"],
         highlights: [
           "Grew from frontend development into full-stack engineering, deepening my work in [[.NET]] and backend architecture.",
           "Contributed to Samin, an integrated management system for financial institutions that supports scalable organizational workflows.",
@@ -211,7 +211,7 @@ export const en = {
         summary:
           "How I build backend microservices for GeoInsight, an enterprise GIS platform for land assessment and environmental monitoring, with ASP.NET Core, Kafka, Elasticsearch, Redis and SQL Server.",
         intro:
-          "GeoInsight is an enterprise GIS and geospatial analytics platform for land assessment and environmental monitoring. I have worked on it as a full-stack engineer at [[Sisootech]] since August 2025.",
+          "GeoInsight is an enterprise GIS and geospatial analytics platform for land assessment and environmental monitoring. I have worked on it as a software engineer at [[Sisootech]] since August 2025.",
         sections: [
           {
             heading: "The problem",
@@ -222,7 +222,7 @@ export const en = {
           {
             heading: "My role",
             bullets: [
-              "Develop and maintain the platform as a full-stack engineer.",
+              "Develop and maintain the platform as a software engineer.",
               "Design and build backend microservices with [[ASP.NET Core]], [[Elasticsearch]], [[Redis]], [[Kafka]] and [[SQL Server]].",
               "Implement advanced search and the satellite-derived environmental indicators.",
               "Apply event-driven architecture and distributed-systems principles for availability, reliability and data consistency.",
