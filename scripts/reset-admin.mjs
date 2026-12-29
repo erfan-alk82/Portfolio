@@ -10,32 +10,21 @@
  */
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
-import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
+import { askNewPassword, hashPassword, openPrompt } from "./admin-password.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const USERNAME = /^[A-Za-z0-9._-]{3,100}$/;
 
-async function askUsername() {
-  const rl = createInterface({ input: process.stdin, output: process.stderr });
+async function askCredentials() {
+  const prompt = openPrompt();
   try {
-    const name = (await rl.question("Admin username: ")).trim();
-    if (!USERNAME.test(name)) throw new Error("Use 3 or more letters, digits, dots, dashes or underscores.");
-    return name;
+    const username = (await prompt.ask("Admin username: ")).trim();
+    if (!USERNAME.test(username)) throw new Error("Use 3 or more letters, digits, dots, dashes or underscores.");
+    return { username, password: await askNewPassword(prompt) };
   } finally {
-    rl.close();
+    prompt.close();
   }
-}
-
-/** Asks for the password (hidden, twice) and returns only its hash. */
-function askPasswordHash() {
-  const result = spawnSync(process.execPath, [join(root, "scripts", "hash-password.mjs")], {
-    stdio: ["inherit", "pipe", "inherit"],
-    encoding: "utf8",
-  });
-  const hash = result.stdout?.trim();
-  if (result.status !== 0 || !hash?.startsWith("scrypt:")) throw new Error("No password was set; nothing changed.");
-  return hash;
 }
 
 /** The value travels through stdin, so it never appears in the process list. */
@@ -48,8 +37,8 @@ function setOnVercel(name, value) {
 
 async function main() {
   if (!process.stdin.isTTY) throw new Error("Run this in a terminal: it asks for the password.");
-  const username = await askUsername();
-  const hash = askPasswordHash();
+  const { username, password } = await askCredentials();
+  const hash = await hashPassword(password);
   setOnVercel("ADMIN_USERNAME", username);
   setOnVercel("ADMIN_PASSWORD_HASH", hash);
   process.stderr.write("Saved on Vercel. Deploy to use it: push to master, or redeploy in the Vercel dashboard.\n");
