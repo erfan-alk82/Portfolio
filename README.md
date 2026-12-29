@@ -20,6 +20,7 @@ npm run test:integration  # blog database tests (needs TEST_DATABASE_URL, see be
 npm run db:migrate     # apply drizzle/ migrations to DATABASE_URL
 npm run db:generate    # write a new SQL migration after editing src/server/db/schema.ts
 npm run admin:hash-password  # print an ADMIN_PASSWORD_HASH
+npm run admin:reset    # set a new admin username and password on Vercel
 npm run admin:unlock   # break-glass: clear all login throttling (uses DATABASE_URL)
 npm run og             # regenerate public/og/{fa,en}.png
 npm run cv:public      # regenerate the public CV PDF from ../erfan.yaml
@@ -59,7 +60,10 @@ code), so the same build runs on Vercel with Neon today and in Docker with its o
 npm run admin:hash-password     # type the password twice; it prints scrypt:17:8:1:...
 ```
 
-Put the printed value in `ADMIN_PASSWORD_HASH` (never the password itself), choose
+On Vercel, `npm run admin:reset` does all of this for production: it asks for a username and a
+password, stores the username and the hash as Secrets, and the next deploy uses them.
+
+By hand: put the printed value in `ADMIN_PASSWORD_HASH` (never the password itself), choose
 `ADMIN_USERNAME`, and set `SESSION_SECRET` to at least 32 random bytes
 (`openssl rand -base64 48`). Sessions last 8 hours.
 
@@ -84,9 +88,9 @@ parallel requests cannot slip past the limit, and at most two password checks ru
    `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`. For **Preview**, never reuse production
    values: give previews their own Neon branch as `DATABASE_URL`, their own `SESSION_SECRET` and a different
    admin password (hash), or leave them unset (the preview blog then shows its unavailable message).
-3. GitHub → Settings → Secrets → Actions: `DATABASE_URL` (the same production URL; the pipeline
-   migrates it before each production deploy) and optionally `PREVIEW_DATABASE_URL`. Without
-   these secrets deploys still succeed and only skip migrations, with a notice in the run.
+3. The pipeline migrates that same production `DATABASE_URL` before each production deploy: it reads it
+   from Vercel, so keep it a readable Config variable (not a Secret). For previews, set the GitHub
+   Actions secret `PREVIEW_DATABASE_URL`. Without them deploys only skip migrations, with a notice.
 4. To migrate by hand: `DATABASE_URL=... npm run db:migrate`.
 
 In production the app and the scripts require TLS for any database host other than `localhost` and

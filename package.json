@@ -19,6 +19,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/migrate.mjs",
     "admin:hash-password": "node scripts/hash-password.mjs",
+    "admin:reset": "node scripts/reset-admin.mjs",
     "admin:unlock": "node scripts/unlock-admin.mjs"
   },
   "dependencies": {

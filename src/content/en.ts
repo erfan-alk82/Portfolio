@@ -151,7 +151,7 @@ export const en = {
       agentforge: {
         kind: "Multi-agent AI orchestration platform",
         description:
-          "An open-source, local-first platform for building and orchestrating teams of AI agents. I created and maintain it. It is a v0.1 preview in active development.",
+          "An open-source, local-first platform for building and orchestrating teams of AI agents. I created and maintain it. Version 1.0, the first stable release, came out in December 2026.",
         highlights: [
           "Workflows with planner, executor and reviewer agents, task delegation, parallel branches and a visual graph editor.",
           "One model layer for OpenAI-compatible APIs, Anthropic and local models through Ollama, with model routing and token and cost budgets.",

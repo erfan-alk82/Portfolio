@@ -7,8 +7,8 @@
 # unless every check here passes. Setup steps (secrets, variables) are in README.md.
 #
 # The blog database: e2e runs against a throwaway PostgreSQL service with a throwaway
-# admin; deploys apply drizzle/ migrations to secrets.DATABASE_URL (production) or
-# secrets.PREVIEW_DATABASE_URL (previews) and skip with a notice when those are unset.
+# admin; production deploys apply drizzle/ migrations to the DATABASE_URL set on Vercel, the
+# one the site itself uses; previews use secrets.PREVIEW_DATABASE_URL. Unset: skipped with a notice.
 
 name: Pipeline
 
@@ -230,17 +230,17 @@ jobs:
       - run: vercel build --prod --token="$VERCEL_TOKEN"
       # Before deploy, so the new code never runs against an old schema. Migrations are
       # additive, so the still-live previous deployment keeps working meanwhile.
+      # The URL comes from `vercel pull` above, so this is always the database the site reads.
       - name: Migrate the production database
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
-          if [ -z "${DATABASE_URL:-}" ]; then
-            echo "::notice::DATABASE_URL secret is not set; skipping migrations. The site deploys, and the blog shows its unavailable message until a database is configured."
+          env_file=.vercel/.env.production.local
+          if ! grep -qE '^DATABASE_URL="?postgres' "$env_file"; then
+            echo "::notice::DATABASE_URL is not set (or not readable) on Vercel for Production; skipping migrations."
             exit 0
           fi
           [ -d node_modules/postgres ] || npm ci --no-audit --no-fund
-          node scripts/migrate.mjs
+          node --env-file="$env_file" scripts/migrate.mjs
       - name: Deploy
         id: deploy
         run: |
