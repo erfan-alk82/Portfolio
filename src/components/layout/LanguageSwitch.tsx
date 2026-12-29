@@ -30,9 +30,17 @@ function sectionInView(): string {
   return current ? `#${current}` : "";
 }
 
+/** This page's own translation, from its hreflang link: an article's switch leads to the same article. */
+function translatedPath(target: Locale): string | null {
+  const link = document.querySelector<HTMLLinkElement>(
+    `link[rel="alternate"][hreflang="${target}"]`,
+  );
+  return link ? new URL(link.href).pathname : null;
+}
+
 /**
  * Plain link to the other language, so it works without JavaScript.
- * With JavaScript it carries the visitor's current section across.
+ * With JavaScript it opens the same page and carries the visitor's current section across.
  */
 export function LanguageSwitch({ target, label, hint, path = "" }: Props) {
   const router = useRouter();
@@ -43,7 +51,7 @@ export function LanguageSwitch({ target, label, hint, path = "" }: Props) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
     event.preventDefault();
-    router.push(`${href}${window.location.hash || sectionInView()}`);
+    router.push(`${translatedPath(target) ?? href}${window.location.hash || sectionInView()}`);
   };
 
   return (

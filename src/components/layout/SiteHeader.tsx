@@ -56,8 +56,8 @@ export function SiteHeader({ locale, copy, path = "" }: SiteHeaderProps) {
       </a>
       <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8 lg:px-12">
         <a
-          href="#top"
-          className="display text-base font-extrabold whitespace-nowrap text-ink sm:text-lg"
+          href={home || "#top"}
+          className="display inline-flex min-h-11 items-center text-base font-extrabold whitespace-nowrap text-ink sm:text-lg"
         >
           {copy.hero.name}
         </a>
@@ -79,7 +79,7 @@ export function SiteHeader({ locale, copy, path = "" }: SiteHeaderProps) {
         aria-label={copy.nav.label}
         className="border-t border-rule/70 lg:hidden"
       >
-        <ul className="flex gap-5 overflow-x-auto px-5 sm:px-8 [scrollbar-width:none] [&_a:focus-visible]:outline-offset-[-3px]">
+        <ul className="flex justify-between gap-0.5 overflow-x-auto px-3 sm:justify-start sm:gap-5 sm:px-8 [scrollbar-width:none] [&_a:focus-visible]:outline-offset-[-3px]">
           {links}
         </ul>
       </nav>

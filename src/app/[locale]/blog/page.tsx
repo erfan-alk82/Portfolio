@@ -81,19 +81,18 @@ export default async function BlogIndexPage({ params }: PageProps<"/[locale]/blo
       <SiteHeader locale={locale} copy={copy} path={PATH} />
       <main id="main" tabIndex={-1} className="outline-none">
         <div className="mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28">
-          <header className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="flex flex-col gap-5 lg:col-span-8">
-              <p className="text-sm font-semibold text-hydro">{copy.nav.blog}</p>
-              <h1 className="display text-hero font-extrabold text-ink">{copy.blog.title}</h1>
+          <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
+            <div className="flex flex-col gap-4">
+              <h1 className="display text-section font-extrabold text-ink">{copy.blog.title}</h1>
               <p className="measure text-xl text-ink-soft">
                 <Rich text={copy.blog.intro} />
               </p>
             </div>
-            <div className="flex items-end lg:col-span-4 lg:justify-end">
+            <div className="shrink-0">
               <RssLink locale={locale} copy={copy.blog} />
             </div>
           </header>
-          <section aria-label={copy.blog.listLabel} className="mt-12">
+          <section aria-label={copy.blog.listLabel} className="mt-10 lg:mt-12">
             <Suspense fallback={<PostListSkeleton label={copy.blog.loading} />}>
               <PostList locale={locale} copy={copy} />
             </Suspense>

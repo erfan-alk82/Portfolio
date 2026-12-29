@@ -136,7 +136,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
   return (
     <>
-      {/* The other language may not have this post, so the switch leads to its blog index. */}
+      {/* The other language may not have this post, so without JavaScript the switch leads to its blog index. */}
       <SiteHeader locale={locale} copy={copy} path="/blog" />
       <main id="main" tabIndex={-1} className="outline-none">
         <Suspense fallback={<PostSkeleton label={copy.blog.loading} />}>

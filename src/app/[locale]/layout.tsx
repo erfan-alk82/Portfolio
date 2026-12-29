@@ -9,6 +9,7 @@ import {
 } from "@/i18n/config";
 import { searchVerification, siteUrl } from "@/lib/site";
 import { themeBootScript } from "@/lib/theme";
+import { ThemeKeeper } from "@/components/layout/ThemeKeeper";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -98,7 +99,9 @@ export default async function LocaleLayout({
         {/* Applies a saved Night map choice before first paint (no white flash). */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
-      <body id="top" className="antialiased">
+      {/* A column at least as tall as the window: on short pages <main> grows, so the footer stays at the bottom. */}
+      <body id="top" className="flex min-h-dvh flex-col antialiased [&>main]:w-full [&>main]:flex-1">
+        <ThemeKeeper locale={locale} />
         {children}
       </body>
     </html>

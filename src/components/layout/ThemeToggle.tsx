@@ -9,6 +9,7 @@ import {
   resolveTheme,
   type Theme,
 } from "@/lib/theme";
+import { applyTheme, saveTheme, savedTheme } from "@/lib/theme-client";
 
 type Props = {
   label: string;
@@ -17,20 +18,12 @@ type Props = {
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 const CHANGE_EVENT = "themechange";
 
-function readStorage(): string | null {
-  try {
-    return localStorage.getItem(THEME_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
 function currentTheme(): Theme {
   const applied = readStoredTheme(
     document.documentElement.dataset.theme ?? null,
   );
   return resolveTheme(
-    applied ?? readStoredTheme(readStorage()),
+    applied ?? savedTheme(),
     window.matchMedia(DARK_QUERY).matches,
   );
 }
@@ -38,9 +31,7 @@ function currentTheme(): Theme {
 /** A choice made in another open tab applies here too. */
 function syncFromOtherTab(event: StorageEvent): void {
   if (event.key !== THEME_STORAGE_KEY) return;
-  const theme = readStoredTheme(event.newValue);
-  if (theme) document.documentElement.dataset.theme = theme;
-  else delete document.documentElement.dataset.theme;
+  applyTheme(readStoredTheme(event.newValue));
 }
 
 function subscribe(onChange: () => void): () => void {
@@ -69,13 +60,7 @@ export function ThemeToggle({ label }: Props) {
   );
 
   const handleClick = (): void => {
-    const next = nextTheme(currentTheme());
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // Storage blocked (private mode): the theme still applies for this page view.
-    }
+    saveTheme(nextTheme(currentTheme()));
     window.dispatchEvent(new Event(CHANGE_EVENT));
   };
 

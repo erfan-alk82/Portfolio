@@ -188,6 +188,16 @@ test.describe("blog admin @desktop-only", () => {
     await expectNoAxeViolations(page);
   });
 
+  test("the language switch opens the same post in the other language, both ways", async () => {
+    test.skip(!features.blog, PUBLIC_BLOG_OFF);
+    await page.goto(`/en/blog/${slug}`);
+    for (const [locale, title] of [["fa", faTitle], ["en", enTitle]] as const) {
+      await page.locator('[data-testid="language-switch"]:visible').click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/blog/${slug}$`));
+      await expect(page.locator("h1:visible")).toHaveText(title);
+    }
+  });
+
   test("the sitemap and the Persian feed list the post", async ({ request }) => {
     test.skip(!features.blog, PUBLIC_BLOG_OFF);
     expect(await (await request.get("/sitemap.xml")).text()).toContain(`/fa/blog/${slug}</loc>`);

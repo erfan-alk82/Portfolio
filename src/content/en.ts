@@ -309,15 +309,15 @@ export const en = {
   },
   footer: {
     backToTop: "Back to top",
-    note: "Erfan Alikhani, AI systems engineer in Tehran",
+    note: "Erfan Alikhani, AI systems engineer",
   },
   blog: {
-    title: "Writing",
+    title: "Blog",
     metaTitle: "Blog: technical writing by Erfan Alikhani",
     description:
-      "Articles and technical notes by Erfan Alikhani on backend architecture, event-driven systems, frontend engineering and data-heavy software.",
+      "Articles and technical notes by Erfan Alikhani on AI agent systems, backend architecture, event-driven systems and frontend engineering.",
     intro:
-      "Articles and technical notes from the work: backend architecture with [[.NET]], event-driven systems, frontends in [[React]] and [[Next.js]], and the lessons in between.",
+      "Articles and technical notes from my work: AI agent systems, backend architecture with [[.NET]], event-driven systems, and frontends in [[React]] and [[Next.js]].",
     listLabel: "Articles",
     empty: "No articles have been published in English yet. Check back soon.",
     unavailable: "The articles cannot be loaded right now. Please try again in a few minutes.",
