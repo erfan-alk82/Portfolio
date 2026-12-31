@@ -51,11 +51,16 @@ for (const locale of ["fa", "en"]) {
     expect(box!.x + box!.width).toBeLessThanOrEqual(375);
   });
 
-  test(`/${locale}/blog: the footer sits at the bottom of a tall window`, async ({ page }) => {
+  test(`/${locale}/blog: the footer ends the page, even in a tall window`, async ({ page }) => {
     await page.setViewportSize(TALL);
     await page.goto(`/${locale}/blog`);
-    const bottom = await page.locator("footer").evaluate((el) => el.getBoundingClientRect().bottom);
-    expect(Math.abs(bottom - TALL.height)).toBeLessThan(1);
+    // The page is as tall as the window, or taller once the list of articles outgrows it.
+    const { bottom, pageHeight } = await page.locator("footer").evaluate((el) => ({
+      bottom: el.getBoundingClientRect().bottom,
+      pageHeight: document.documentElement.scrollHeight,
+    }));
+    expect(pageHeight).toBeGreaterThanOrEqual(TALL.height);
+    expect(Math.abs(bottom - pageHeight)).toBeLessThan(1);
   });
 
   test(`/${locale}/blog: the name in the header leads home`, async ({ page }) => {

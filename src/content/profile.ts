@@ -81,14 +81,54 @@ export const jobs: readonly JobFacts[] = [
   },
 ];
 
-/** The first project leads the section with its highlights; the second is featured with the NDVI raster. */
+/**
+ * Open-source projects (those with a license) come first: the first leads the section with its
+ * highlights, the others follow side by side. Of the rest, the first is featured with the NDVI raster.
+ */
 export const projects: readonly ProjectFacts[] = [
   {
     id: "agentforge",
     name: "AgentForge",
+    license: "MIT",
     period: { start: "2026-12", end: null },
     stack: ["Python", "FastAPI", "React", "TypeScript", "Rust", "SQLite", "Docker"],
     links: [{ kind: "github", url: "https://github.com/erfan-alk82/AgentForge" }],
+  },
+  {
+    id: "jobmanagement",
+    name: "JobManagement",
+    license: "Apache-2.0",
+    period: { start: "2026-02", end: null },
+    stack: ["C#", ".NET", "Entity Framework Core", "PostgreSQL", "SQL Server"],
+    links: [
+      { kind: "github", url: "https://github.com/erfan-alk82/JobManagement" },
+      { kind: "nuget", url: "https://www.nuget.org/packages/JobManagement" },
+      { kind: "playground", url: "https://erfan-alk82.github.io/JobManagement/" },
+    ],
+  },
+  {
+    id: "tinytranslate",
+    name: "TinyTranslate.js",
+    license: "Apache-2.0",
+    period: { start: "2026-12", end: null },
+    stack: ["TypeScript", "React", "WebAssembly"],
+    links: [
+      { kind: "github", url: "https://github.com/erfan-alk82/TinyTranslate.js" },
+      { kind: "npm", url: "https://www.npmjs.com/package/tinytranslate.js" },
+      { kind: "playground", url: "https://erfan-alk82.github.io/TinyTranslate.js/" },
+    ],
+  },
+  {
+    id: "tinyasr",
+    name: "TinyASR.js",
+    license: "Apache-2.0",
+    period: { start: "2026-12", end: null },
+    stack: ["TypeScript", "React", "WebAssembly"],
+    links: [
+      { kind: "github", url: "https://github.com/erfan-alk82/TinyASR.js" },
+      { kind: "npm", url: "https://www.npmjs.com/package/tinyasr-react" },
+      { kind: "playground", url: "https://erfan-alk82.github.io/TinyASR.js/" },
+    ],
   },
   {
     id: "geoinsight",

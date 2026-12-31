@@ -58,7 +58,7 @@ describe("MarkdownBody", () => {
   test("demotes level-one headings so the post title stays the only h1", () => {
     const html = render("# Heading\n\n## Sub");
     expect(html).not.toContain("<h1");
-    expect(html).toContain("<h2>Heading</h2>");
-    expect(html).toContain("<h3>Sub</h3>");
+    expect(html).toContain('<h2 id="heading">Heading</h2>');
+    expect(html).toContain('<h3 id="sub">Sub</h3>');
   });
 });

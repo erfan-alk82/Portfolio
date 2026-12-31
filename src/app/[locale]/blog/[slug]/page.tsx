@@ -6,14 +6,18 @@ import { locale as rootLocale } from "next/root-params";
 import { ArrowLeft } from "lucide-react";
 import { getCopy, type SiteCopy } from "@/content";
 import { isLocale, type Locale } from "@/i18n/config";
+import { postSections } from "@/lib/blog/headings";
 import { buildPostMetadata, postPath } from "@/lib/blog/seo";
 import { features } from "@/lib/features";
 import { siteUrl } from "@/lib/site";
 import { getPublishedPost } from "@/server/blog/queries";
 import { MarkdownBody } from "@/components/blog/MarkdownBody";
+import { MorePosts } from "@/components/blog/MorePosts";
+import { PostContents } from "@/components/blog/PostContents";
 import { PostDates } from "@/components/blog/PostDates";
 import { PostJsonLd } from "@/components/blog/PostJsonLd";
 import { RssLink } from "@/components/blog/RssLink";
+import { BACK, PageTransition } from "@/components/layout/PageTransition";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Rich } from "@/components/ui/Rich";
@@ -39,12 +43,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return buildPostMetadata(post, { base: siteUrl, siteName: copy.meta.siteName, feedTitle: copy.blog.feedTitle });
 }
 
+/** Shorter articles do not need a list of their sections. */
+const MIN_SECTIONS = 3;
+
 const container = "mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28";
 
 function BackLink({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
   return (
-    <Link href={`/${locale}/blog`} className="link-signal inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-      <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" strokeWidth={1.75} />
+    <Link
+      href={`/${locale}/blog`}
+      transitionTypes={BACK}
+      className="link-signal inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
+    >
+      <ArrowLeft aria-hidden="true" className="arrow-back size-4 rtl:rotate-180" strokeWidth={1.75} />
       {copy.blog.backToBlog}
     </Link>
   );
@@ -71,9 +82,11 @@ async function PostView({ params }: { params: Params }) {
   if (result.status === "unavailable") return <PostUnavailable locale={locale} copy={copy} />;
   const { post } = result;
   const other = post.publishedLocales.find((l) => l !== locale);
+  const sections = postSections(post.bodyMd);
 
   return (
     <>
+      <div aria-hidden="true" className="reading-progress" />
       <article className={container} lang={locale}>
         <BackLink locale={locale} copy={copy} />
         <header className="mt-8 grid gap-8 border-b border-ink pb-10 lg:grid-cols-12 lg:gap-12">
@@ -97,10 +110,18 @@ async function PostView({ params }: { params: Params }) {
             <RssLink locale={locale} copy={copy.blog} />
           </div>
         </header>
-        <div className="post-body measure mt-12">
-          <MarkdownBody source={post.bodyMd} />
+        <div className="mt-12 grid gap-12 lg:grid-cols-12">
+          <div className="post-body measure min-w-0 lg:col-span-8">
+            <MarkdownBody source={post.bodyMd} codeLabels={copy.blog.code} />
+          </div>
+          {sections.length >= MIN_SECTIONS ? (
+            <aside className="hidden lg:col-span-3 lg:col-start-10 lg:block">
+              <PostContents title={copy.blog.onThisPage} sections={sections} />
+            </aside>
+          ) : null}
         </div>
-        <nav aria-label={copy.blog.listLabel} className="mt-20 border-t border-ink pt-8">
+        <MorePosts locale={locale} copy={copy} slug={post.slug} />
+        <nav aria-label={copy.blog.listLabel} className="mt-12 border-t border-ink pt-8">
           <BackLink locale={locale} copy={copy} />
         </nav>
       </article>
@@ -138,11 +159,13 @@ export default async function BlogPostPage({ params }: { params: Params }) {
     <>
       {/* The other language may not have this post, so without JavaScript the switch leads to its blog index. */}
       <SiteHeader locale={locale} copy={copy} path="/blog" />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<PostSkeleton label={copy.blog.loading} />}>
-          <PostView params={params} />
-        </Suspense>
-      </main>
+      <PageTransition>
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Suspense fallback={<PostSkeleton label={copy.blog.loading} />}>
+            <PostView params={params} />
+          </Suspense>
+        </main>
+      </PageTransition>
       <SiteFooter copy={copy} />
     </>
   );

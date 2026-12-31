@@ -125,16 +125,16 @@ export const en = {
       },
       backend: {
         label: "Backend",
-        items: ["[[C#]]", "[[.NET]]", "[[ASP.NET Core]]", "[[ASP.NET Web API]]", "Python", "FastAPI", "[[CQRS]]", "Ocelot", "AutoMapper", "Microservices", "Event-driven architecture"],
+        items: ["[[C#]]", "[[.NET]]", "[[ASP.NET Core]]", "[[ASP.NET Web API]]", "Entity Framework Core", "Python", "FastAPI", "[[CQRS]]", "Ocelot", "AutoMapper", "Microservices", "Event-driven architecture"],
       },
       frontend: {
         label: "Frontend",
-        items: ["[[JavaScript]]", "[[TypeScript]]", "[[React]]", "[[Next.js]]", "[[Vue]]", "Vite", "TanStack", "Zustand", "Material UI"],
+        items: ["[[JavaScript]]", "[[TypeScript]]", "[[React]]", "[[Next.js]]", "[[Vue]]", "Vite", "TanStack", "Zustand", "Material UI", "WebAssembly"],
       },
       mobile: { label: "Mobile", items: ["[[React Native]]", "Expo"] },
       data: {
         label: "Data & messaging",
-        items: ["[[SQL Server]]", "Elasticsearch", "Redis", "Apache Kafka"],
+        items: ["[[SQL Server]]", "PostgreSQL", "Elasticsearch", "Redis", "Apache Kafka"],
       },
       devops: { label: "DevOps & tools", items: ["Docker", "Git"] },
       architecture: {
@@ -146,7 +146,7 @@ export const en = {
   projects: {
     title: "Selected projects",
     stackLabel: "Built with",
-    openSource: "Open source, MIT license",
+    openSource: { MIT: "Open source, MIT license", "Apache-2.0": "Open source, Apache-2.0 license" },
     items: {
       agentforge: {
         kind: "Multi-agent AI orchestration platform",
@@ -159,6 +159,21 @@ export const en = {
           "Workspace memory, tools from MCP servers, and an evaluation harness that compares models on success, cost and time.",
           "Optional Rust search, measured 5 to 6.5 times faster than Python on full scans with rare matches.",
         ],
+      },
+      jobmanagement: {
+        kind: "Background jobs for [[.NET]]",
+        description:
+          "A [[C#]] library for background and recurring jobs, with priorities, retries and crash recovery. Jobs live in [[PostgreSQL]], [[SQL Server]] or a store of your own.",
+      },
+      tinytranslate: {
+        kind: "On-device translation for the web",
+        description:
+          "A [[TypeScript]] SDK and [[React]] hook that translate between 82 languages inside the browser, so the text stays on the device. Built on the open-source TinyTranslate engine.",
+      },
+      tinyasr: {
+        kind: "On-device speech to text for the web",
+        description:
+          "A [[TypeScript]] SDK and [[React]] hook that turn recordings and live speech into text in 75 languages, inside the browser. Built on the open-source TinyASR engine.",
       },
       geoinsight: {
         kind: "Enterprise GIS platform",
@@ -186,7 +201,7 @@ export const en = {
         description: "A shared foundation for company projects, designed and built to make them more consistent and easier to maintain.",
       },
     },
-    links: { github: "GitHub", website: "Website", appStore: "App Store", googlePlay: "Google Play" },
+    links: { github: "GitHub", nuget: "NuGet", npm: "npm", playground: "Try it online", website: "Website", appStore: "App Store", googlePlay: "Google Play" },
     opensInNewTab: "opens in a new tab",
     rasterCaption: "Illustrative raster in an NDVI color ramp. Not project data.",
     rasterClasses: {
@@ -330,6 +345,9 @@ export const en = {
     feedTitle: "Erfan Alikhani: writing",
     otherLanguage: "Read in Persian",
     loading: "Loading articles",
+    onThisPage: "On this page",
+    more: "More articles",
+    code: { copy: "Copy code", copied: "Code copied", copyFailed: "Couldn't copy. Select the code and copy it instead." },
     comingSoon: {
       badge: "Coming soon",
       title: "Articles are on the way",

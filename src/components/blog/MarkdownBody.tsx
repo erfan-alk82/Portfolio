@@ -1,10 +1,15 @@
-import type { ComponentProps } from "react";
+import { isValidElement, type ComponentProps, type ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { BlogCopy } from "@/content";
+import { remarkHeadingIds } from "@/lib/blog/headings";
 import { remarkRichTerms } from "@/lib/blog/remark-rich-terms";
+import { CodeBlock } from "./CodeBlock";
 
 type Props = {
   source: string;
+  /** Adds a bar with the language and a copy button to fenced code. */
+  codeLabels?: BlogCopy["code"];
 };
 
 /** Absolute http(s) links leave the site. Relative paths and fragments stay. */
@@ -24,6 +29,12 @@ function demoted(level: 2 | 3 | 4 | 5 | 6) {
     return <Tag {...props} />;
   }
   return Heading;
+}
+
+/** "language-bash" on the <code> inside a fence → "bash". */
+function fenceLanguage(children: ReactNode): string | undefined {
+  if (!isValidElement<{ className?: string }>(children)) return undefined;
+  return /language-(\S+)/.exec(children.props.className ?? "")?.[1];
 }
 
 const components: Components = {
@@ -55,9 +66,21 @@ const components: Components = {
  * rehype-raw), and react-markdown's default URL transform removes
  * javascript:, data: and other unsafe link protocols.
  */
-export function MarkdownBody({ source }: Props) {
+export function MarkdownBody({ source, codeLabels }: Props) {
+  const withCopy: Components = codeLabels
+    ? {
+        ...components,
+        pre({ children }) {
+          return (
+            <CodeBlock language={fenceLanguage(children)} labels={codeLabels}>
+              {children}
+            </CodeBlock>
+          );
+        },
+      }
+    : components;
   return (
-    <Markdown remarkPlugins={[remarkGfm, remarkRichTerms]} skipHtml components={components}>
+    <Markdown remarkPlugins={[remarkGfm, remarkHeadingIds, remarkRichTerms]} skipHtml components={withCopy}>
       {source}
     </Markdown>
   );

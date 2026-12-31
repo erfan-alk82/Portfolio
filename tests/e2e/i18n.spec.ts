@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const LOCALES = [
   { locale: "fa", dir: "rtl", name: "عرفان علیخانی" },
@@ -72,10 +72,18 @@ test("renders Latin terms inside Persian text as LTR isolates", async ({ page })
   await expect(page.locator("main bdi[dir='ltr']", { hasText: "ASP.NET Core" }).first()).toBeVisible();
 });
 
+/** A real pointer press: locator.click() first scrolls the sticky header "into view", which moves the page. */
+async function pressLanguageSwitch(page: Page): Promise<void> {
+  const box = await page.locator('[data-testid="language-switch"]:visible').boundingBox();
+  if (!box) throw new Error("language switch is not rendered");
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+}
+
 test.describe("language switching", () => {
   test("keeps the current section, updates lang/dir, and survives a reload", async ({ page }) => {
+    // Pressed at once, so the page is still gliding to the section.
     await page.goto("/en#experience");
-    await page.getByTestId("language-switch").click();
+    await pressLanguageSwitch(page);
     await expect(page).toHaveURL(/\/fa#experience$/);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
@@ -90,12 +98,49 @@ test.describe("language switching", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/fa");
     await page.evaluate(() => document.getElementById("skills")?.scrollIntoView({ block: "start" }));
-    // A real pointer click: locator.click() would first scroll the sticky header "into view".
-    const box = await page.getByTestId("language-switch").boundingBox();
-    if (!box) throw new Error("language switch is not rendered");
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await pressLanguageSwitch(page);
     await expect(page).toHaveURL(/\/en#skills$/);
     await expect(page.getByRole("heading", { level: 2, name: "Skills" })).toBeInViewport();
+  });
+
+  test("follows the visitor on from the section in the URL", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en#experience");
+    const marked = page.locator('header [aria-current="location"]:visible');
+    await expect(marked).toHaveAttribute("href", "#experience");
+    await page.evaluate(() => document.getElementById("projects")?.scrollIntoView({ block: "start" }));
+    await expect(marked).toHaveAttribute("href", "#projects");
+    await pressLanguageSwitch(page);
+    await expect(page).toHaveURL(/\/fa#projects$/);
+  });
+
+  test("stays at the top when the visitor is at the top", async ({ page }) => {
+    await page.goto("/en");
+    await page.getByTestId("language-switch").click();
+    await expect(page).toHaveURL(/\/fa$/);
+    await expect(page.locator("h1:visible")).toHaveText("عرفان علیخانی");
+    // The bug this guards against was a smooth scroll, so watch for a moment instead of looking once.
+    const furthest = await page.evaluate(async () => {
+      let max = 0;
+      const end = performance.now() + 1000;
+      while (performance.now() < end) {
+        await new Promise(requestAnimationFrame);
+        max = Math.max(max, window.scrollY);
+      }
+      return max;
+    });
+    expect(furthest).toBe(0);
+  });
+
+  test("still finds the section in view after switching once before", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en#skills");
+    // Next keeps the page that was left in the document, hidden, with the same section ids.
+    for (const [locale, heading] of [["fa", "مهارت‌ها"], ["en", "Skills"], ["fa", "مهارت‌ها"]] as const) {
+      await pressLanguageSwitch(page);
+      await expect(page).toHaveURL(new RegExp(`/${locale}#skills$`));
+      await expect(page.getByRole("heading", { level: 2, name: heading })).toBeInViewport();
+    }
   });
 
   test("remembers the choice for later visits to /", async ({ browser }) => {

@@ -27,3 +27,15 @@ export function saveTheme(theme: Theme): void {
     // Storage blocked (private mode): the theme still applies until the page is reloaded.
   }
 }
+
+/** Runs a theme change behind a short cross-fade of the whole page, where the browser supports it. */
+export function withThemeFade(change: () => void): void {
+  if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    change();
+    return;
+  }
+  const root = document.documentElement;
+  // The header normally sits out page transitions; globals.css lets it fade along while this is set.
+  root.dataset.themeFade = "";
+  void document.startViewTransition(change).finished.finally(() => delete root.dataset.themeFade);
+}

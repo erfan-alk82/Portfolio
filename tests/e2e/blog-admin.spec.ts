@@ -19,6 +19,12 @@ const PUBLIC_BLOG_OFF = "The public blog is switched off (src/lib/features.ts)";
 // Short on purpose: with " | site name" the <title> stays under 30 characters, a visible warning.
 const faTitle = "آزمون";
 const enTitle = "An end-to-end test post about publishing";
+const enBody = [
+  "## First section\n\nSome **bold** text and a [link](/en/blog).",
+  "```bash\nnpm install\nnpm start\n```",
+  "## Second section\n\nText.\n\n### A detail\n\nMore text.",
+  "## Third section\n\nThe end.",
+].join("\n\n");
 const NOT_FOUND = { fa: "این صفحه روی نقشه نیست", en: "This page isn't on the map" } as const;
 
 async function expectNoAxeViolations(page: Page): Promise<void> {
@@ -71,7 +77,7 @@ test.describe("blog admin @desktop-only", () => {
     await page.getByLabel("Username").fill(username);
     await page.getByLabel("Password").fill(`${password}-wrong`);
     await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page.locator("#login-error")).toHaveText("That username and password do not match.");
+    await expect(page.locator("#login-error")).toHaveText("That username and password do not match.", { timeout: 20_000 });
     await expect(page.locator("#login-error")).toHaveAttribute("role", "alert");
     await expect(page).toHaveURL(/\/admin\/login$/);
   });
@@ -80,7 +86,8 @@ test.describe("blog admin @desktop-only", () => {
     await page.getByLabel("Username").fill(username);
     await page.getByLabel("Password").fill(password);
     await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page).toHaveURL(/\/admin$/);
+    // Checking a password is slow by design, and slower still while other tests keep the machine busy.
+    await expect(page).toHaveURL(/\/admin$/, { timeout: 20_000 });
     await expect(page.getByRole("heading", { name: "Posts", level: 1 })).toBeVisible();
     await expectNoAxeViolations(page);
   });
@@ -106,7 +113,7 @@ test.describe("blog admin @desktop-only", () => {
     await page.locator("#en-description").fill(
       "A short description for the end-to-end publishing test, long enough to pass the length check.",
     );
-    await page.locator("#en-body").fill("## First section\n\nSome **bold** text and a [link](/en/blog).");
+    await page.locator("#en-body").fill(enBody);
 
     await expect(page.locator("#fa-body")).toHaveAttribute("dir", "rtl");
     await expect(page.locator("#fa-title")).toHaveAttribute("lang", "fa");
@@ -186,6 +193,21 @@ test.describe("blog admin @desktop-only", () => {
       isPartOf: { "@type": "Blog", "@id": expect.stringMatching(/\/en\/blog#blog$/) },
     });
     await expectNoAxeViolations(page);
+  });
+
+  test("the article lists its sections and its code can be copied", async () => {
+    test.skip(!features.blog, PUBLIC_BLOG_OFF);
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto(`/en/blog/${slug}`);
+    const contents = page.getByRole("navigation", { name: "On this page" });
+    await expect(contents.getByRole("link")).toHaveText(["First section", "Second section", "Third section"]);
+    await contents.getByRole("link", { name: "Third section" }).click();
+    await expect(page.getByRole("heading", { name: "Third section" })).toBeInViewport();
+    await expect(contents.locator('[aria-current="location"]')).toHaveCount(1);
+
+    await page.getByRole("button", { name: "Copy code" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Code copied" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^npm install\r?\nnpm start$/);
   });
 
   test("the language switch opens the same post in the other language, both ways", async () => {

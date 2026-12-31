@@ -50,7 +50,7 @@ export function Hero({ locale, copy }: Props) {
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
             href="#contact"
-            className="inline-flex min-h-12 items-center rounded-sm bg-ink px-6 font-semibold text-paper transition-colors duration-150 hover:bg-signal-deep active:translate-y-px"
+            className="inline-flex min-h-12 items-center rounded-sm bg-ink px-6 font-semibold text-paper press hover:bg-signal-deep"
           >
             {hero.primaryAction}
           </a>

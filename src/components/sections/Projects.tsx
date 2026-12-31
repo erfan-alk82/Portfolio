@@ -37,7 +37,7 @@ function ProjectName({
   return <Rich text={copy.items[project.id].name ?? ""} />;
 }
 
-/** Company (or "open source"), plus the period when the owner has given one. */
+/** Company or open-source license, plus the period when the owner has given one. */
 function ProjectMeta({
   project,
   copy,
@@ -57,11 +57,12 @@ function ProjectMeta({
         <bdi dir="ltr" lang="en" className="text-ink-soft">
           {project.company}
         </bdi>
-      ) : (
+      ) : null}
+      {project.license ? (
         <span className="text-ink-soft">
-          <Rich text={copy.openSource} />
+          <Rich text={copy.openSource[project.license]} />
         </span>
-      )}
+      ) : null}
       {project.period ? (
         <span data-period className="font-semibold text-contour-strong">
           {formatPeriod(locale, project.period.start, project.period.end)}
@@ -221,14 +222,57 @@ function LeadProject({
   );
 }
 
+/** The other open-source projects, side by side: each in a few lines, with a way to try it. */
+function OpenSourceList({
+  items,
+  locale,
+  copy,
+}: {
+  items: readonly ProjectFacts[];
+  locale: Locale;
+  copy: ProjectCopyBlock;
+}) {
+  return (
+    <ul className="grid gap-x-12 border-b border-rule md:grid-cols-2 lg:grid-cols-3">
+      {items.map((project) => (
+        // Four shared rows, so names, texts and links line up across the columns.
+        <li
+          key={project.id}
+          className="row-span-4 grid grid-rows-subgrid gap-y-3 border-t border-rule py-8 lg:border-t-0 lg:py-12"
+        >
+          <div>
+            <p className="text-sm text-hydro">
+              <Rich text={copy.items[project.id].kind} />
+            </p>
+            <h3 className="mt-1 text-2xl font-bold text-ink">
+              <ProjectName project={project} copy={copy} />
+            </h3>
+          </div>
+          <ProjectMeta project={project} copy={copy} locale={locale} alignEnd={false} />
+          <div className="flex flex-col gap-3">
+            <p>
+              <Rich text={copy.items[project.id].description} />
+            </p>
+            <StackLine
+              label={copy.stackLabel}
+              stack={project.stack}
+              separator={locale === "fa" ? "، " : ", "}
+            />
+          </div>
+          <ProjectLinks project={project} copy={copy} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+type AtLeastOne = readonly [ProjectFacts, ...ProjectFacts[]];
+
 export function Projects({ locale, copy }: Props) {
   const { projects: text } = copy;
   const separator = locale === "fa" ? "، " : ", ";
-  const [lead, featured, ...others] = projects as readonly [
-    ProjectFacts,
-    ProjectFacts,
-    ...ProjectFacts[],
-  ];
+  const [lead, ...openSource] = projects.filter((p) => p.license) as unknown as AtLeastOne;
+  const [featured, ...others] = projects.filter((p) => !p.license) as unknown as AtLeastOne;
   const featuredCopy = text.items[featured.id];
 
   return (
@@ -240,6 +284,7 @@ export function Projects({ locale, copy }: Props) {
       <SectionHeading id="projects-title">{text.title}</SectionHeading>
 
       <LeadProject project={lead} locale={locale} copy={text} />
+      <OpenSourceList items={openSource} locale={locale} copy={text} />
 
       <article
         className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12"

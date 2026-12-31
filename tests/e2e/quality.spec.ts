@@ -52,6 +52,18 @@ for (const locale of LOCALES) {
       await expect(page.locator("main")).toBeFocused();
     });
 
+    test("the menu marks the section being read", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`/${locale}`);
+      const marked = page.locator('header [aria-current="location"]:visible');
+      await expect(marked).toHaveCount(0);
+      for (const id of ["skills", "contact"]) {
+        await page.locator(`header a[href="#${id}"]:visible`).click();
+        await expect(marked).toHaveCount(1);
+        await expect(marked).toHaveAttribute("href", `#${id}`);
+      }
+    });
+
     test("every in-page link points at an existing section", async ({ page }) => {
       await page.goto(`/${locale}`);
       const hashes = await page.locator('a[href^="#"]').evaluateAll((links) =>
@@ -123,11 +135,17 @@ test.describe("contact", () => {
 
 test.describe("career data", () => {
   for (const locale of LOCALES) {
-    test(`/${locale} lists five roles, Nadin Soft steps, AgentForge and PantryLab links`, async ({ page }) => {
+    test(`/${locale} lists five roles, Nadin Soft steps and the project links`, async ({ page }) => {
       await page.goto(`/${locale}`);
       await expect(page.locator("#experience > ol > li")).toHaveCount(5);
       await expect(page.locator("#experience ol ol li")).toHaveCount(3);
-      for (const host of ["github.com/erfan-alk82/AgentForge", "pantrylab.net", "apps.apple.com", "play.google.com"]) {
+      const links = [
+        ...["AgentForge", "JobManagement", "TinyTranslate.js", "TinyASR.js"].map((repo) => `github.com/erfan-alk82/${repo}`),
+        ...["JobManagement", "TinyTranslate.js", "TinyASR.js"].map((repo) => `erfan-alk82.github.io/${repo}`),
+        ...["nuget.org/packages/JobManagement", "npmjs.com/package/tinytranslate.js", "npmjs.com/package/tinyasr-react"],
+        ...["pantrylab.net", "apps.apple.com", "play.google.com"],
+      ];
+      for (const host of links) {
         await expect(page.locator(`#projects a[href*="${host}"]`)).toHaveCount(1);
       }
       await expect(page.locator(`#experience a[href*="linkedin.com/company/dinamotor-software"]`)).toHaveCount(1);

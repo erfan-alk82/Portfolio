@@ -45,6 +45,8 @@
     --leading-body: 1.6;
     --leading-heading: 0.92;
     --display-width: 72;
+    /* 1 where reading runs left to right, -1 where it runs right to left. */
+    --reading-direction: 1;
     /* Two rows (bar + scrollable nav) below lg, one row from lg up. */
     --header-height: 6.85rem;
     color-scheme: light;
@@ -107,6 +109,7 @@
     --leading-body: 1.95;
     --leading-heading: 1.25;
     --display-width: 100;
+    --reading-direction: -1;
   }
 
   html {
@@ -146,6 +149,10 @@
     outline-color: var(--color-on-band);
   }
 
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
   a {
     text-underline-offset: 0.22em;
     text-decoration-thickness: 1px;
@@ -165,6 +172,78 @@
 
   .measure {
     max-inline-size: 66ch;
+  }
+
+  /* Menu items: a signal bar grows under the current page or section. */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+    transition: color 150ms var(--ease-survey);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.25rem;
+    inset-block-end: 0.4rem;
+    block-size: 2px;
+    background: var(--color-signal);
+    scale: 0 1;
+    transition: scale 260ms var(--ease-survey);
+  }
+
+  .nav-link:hover {
+    color: var(--color-signal-deep);
+  }
+
+  .nav-link[aria-current] {
+    color: var(--color-ink);
+  }
+
+  .nav-link[aria-current]::after {
+    scale: 1 1;
+  }
+
+  /* "On this page" beside an article: the marker sits on the list's own rule. */
+  .contents-link {
+    display: block;
+    margin-inline-start: -1px;
+    border-inline-start: 2px solid transparent;
+    padding: 0.4rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+    transition:
+      color 150ms var(--ease-survey),
+      border-color 200ms var(--ease-survey);
+  }
+
+  .contents-link:hover {
+    color: var(--color-signal-deep);
+  }
+
+  .contents-link[aria-current] {
+    border-color: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  /* Arrows lean the way their link leads. */
+  :is(.arrow-forward, .arrow-back) {
+    transition: translate 200ms var(--ease-survey);
+  }
+
+  :is(.group, a):hover .arrow-forward {
+    translate: calc(0.25rem * var(--reading-direction));
+  }
+
+  a:hover .arrow-back {
+    translate: calc(-0.25rem * var(--reading-direction));
   }
 
   /* Hairline graticule used behind the hero map. */
@@ -188,6 +267,17 @@
   .link-signal:hover {
     color: var(--color-signal-deep);
     text-decoration-color: var(--color-signal);
+  }
+}
+
+/* Buttons answer a press by giving way a little. */
+@utility press {
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-survey);
+
+  &:active {
+    scale: 0.96;
   }
 }
 
@@ -275,6 +365,16 @@
     font-size: 0.9rem;
     line-height: 1.65;
     text-align: left;
+  }
+
+  .post-body .code-block {
+    background: var(--color-paper-sunk);
+    border: 1px solid var(--color-rule);
+    border-radius: 2px;
+  }
+
+  .post-body .code-block pre {
+    border: 0;
   }
 
   .post-body pre code {
@@ -435,6 +535,131 @@
 @keyframes target-fade {
   to {
     outline-color: transparent;
+  }
+}
+
+/*
+ * Moving between pages: the old page leaves quickly, the new one settles in. Going into an
+ * article and back out also moves a little, in the reading direction. The header stays put.
+ */
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* A theme change fades the whole page, header included. */
+:root[data-theme-fade] .site-header {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page-fade),
+::view-transition-old(.page-forward),
+::view-transition-old(.page-back) {
+  animation: page-out 120ms ease-out both;
+}
+
+::view-transition-new(.page-fade),
+::view-transition-new(.page-forward),
+::view-transition-new(.page-back) {
+  animation: page-in 320ms var(--ease-survey) 80ms both;
+}
+
+::view-transition-new(.page-forward) {
+  --page-shift: calc(1.5rem * var(--reading-direction));
+}
+
+::view-transition-new(.page-back) {
+  --page-shift: calc(-1.5rem * var(--reading-direction));
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: var(--page-shift, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* How far through an article the visitor is, along the bottom edge of the header. */
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    /* Just under the header's hairline. */
+    inset-block-start: calc(var(--header-height) + 1px);
+    z-index: 20;
+    block-size: 2px;
+    background: var(--color-signal);
+    transform-origin: left;
+    animation: fill-inline linear both;
+    animation-timeline: scroll(root);
+  }
+
+  :lang(fa) .reading-progress {
+    transform-origin: right;
+  }
+
+  /* The career route again, this time drawn by scrolling: it reaches each role as the visitor does. */
+  @media (prefers-reduced-motion: no-preference) {
+    .route-progress::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: -2px;
+      inline-size: 2px;
+      background: var(--color-signal);
+      transform-origin: top;
+      animation: fill-block linear both;
+      animation-timeline: view(block 0 45%);
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+  }
+}
+
+@keyframes fill-inline {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fill-block {
+  from {
+    transform: scaleY(0);
   }
 }
 

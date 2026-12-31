@@ -20,7 +20,7 @@ function persianRichStrings(): string[] {
     ...Object.values(fa.skills.groups).flatMap((g) => [g.label, ...g.items]),
     ...Object.values(fa.projects.items).flatMap((p) => [p.kind, p.description, p.name ?? "", ...(p.highlights ?? [])]),
     fa.projects.confidential,
-    fa.projects.openSource,
+    ...Object.values(fa.projects.openSource),
     fa.contact.lead,
     ...Object.values(fa.caseStudies.items).flatMap((c) => [
       c.title,

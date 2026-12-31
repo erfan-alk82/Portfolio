@@ -141,6 +141,7 @@ export const fa = {
           "[[.NET]]",
           "[[ASP.NET Core]]",
           "[[ASP.NET Web API]]",
+          "[[Entity Framework Core]]",
           "[[Python]]",
           "[[FastAPI]]",
           "[[CQRS]]",
@@ -152,12 +153,12 @@ export const fa = {
       },
       frontend: {
         label: "فرانت‌اند",
-        items: ["[[JavaScript]]", "[[TypeScript]]", "[[React]]", "[[Next.js]]", "[[Vue]]", "[[Vite]]", "[[TanStack]]", "[[Zustand]]", "[[Material UI]]"],
+        items: ["[[JavaScript]]", "[[TypeScript]]", "[[React]]", "[[Next.js]]", "[[Vue]]", "[[Vite]]", "[[TanStack]]", "[[Zustand]]", "[[Material UI]]", "[[WebAssembly]]"],
       },
       mobile: { label: "موبایل", items: ["[[React Native]]", "[[Expo]]"] },
       data: {
         label: "داده و پیام‌رسانی",
-        items: ["[[SQL Server]]", "[[Elasticsearch]]", "[[Redis]]", "[[Apache Kafka]]"],
+        items: ["[[SQL Server]]", "[[PostgreSQL]]", "[[Elasticsearch]]", "[[Redis]]", "[[Apache Kafka]]"],
       },
       devops: { label: "[[DevOps]] و ابزارها", items: ["[[Docker]]", "[[Git]]"] },
       architecture: {
@@ -169,7 +170,7 @@ export const fa = {
   projects: {
     title: "پروژه‌های منتخب",
     stackLabel: "فناوری‌ها",
-    openSource: "متن‌باز، با مجوز [[MIT]]",
+    openSource: { MIT: "متن‌باز، با مجوز [[MIT]]", "Apache-2.0": "متن‌باز، با مجوز [[Apache-2.0]]" },
     items: {
       agentforge: {
         kind: "پلتفرم هماهنگی چند ایجنت هوش مصنوعی",
@@ -182,6 +183,21 @@ export const fa = {
           "حافظه‌ی فضای کاری، ابزارهای سرورهای [[MCP]] و سامانه‌ی ارزیابی برای مقایسه‌ی مدل‌ها از نظر موفقیت، هزینه و زمان.",
           "جست‌وجوی اختیاری با [[Rust]] که در پیمایش کامل با نتایج کم، ۵ تا ۶٫۵ برابر سریع‌تر از [[Python]] اندازه‌گیری شده است.",
         ],
+      },
+      jobmanagement: {
+        kind: "کارهای پس‌زمینه برای [[.NET]]",
+        description:
+          "کتابخانه‌ای با [[C#]] برای کارهای پس‌زمینه و تکرارشونده، با اولویت‌بندی، تلاش دوباره و بازیابی پس از کرش. کارها در [[PostgreSQL]]، [[SQL Server]] یا ذخیره‌ساز دلخواه شما نگه‌داری می‌شوند.",
+      },
+      tinytranslate: {
+        kind: "ترجمه روی دستگاه، برای وب",
+        description:
+          "یک [[SDK]] با [[TypeScript]] و یک هوک [[React]] که بین ۸۲ زبان، داخل خود مرورگر ترجمه می‌کنند؛ پس متن از دستگاه کاربر بیرون نمی‌رود. بر پایه‌ی موتور متن‌باز [[TinyTranslate]].",
+      },
+      tinyasr: {
+        kind: "تبدیل گفتار به متن روی دستگاه، برای وب",
+        description:
+          "یک [[SDK]] با [[TypeScript]] و یک هوک [[React]] که فایل صوتی و گفتار زنده را به ۷۵ زبان، داخل خود مرورگر به متن تبدیل می‌کنند. بر پایه‌ی موتور متن‌باز [[TinyASR]].",
       },
       geoinsight: {
         kind: "پلتفرم سازمانی [[GIS]]",
@@ -209,7 +225,7 @@ export const fa = {
         description: "زیربنای مشترک پروژه‌های شرکت که آن را طراحی کردیم و ساختیم تا پروژه‌ها یکپارچه‌تر و نگه‌داری‌شان ساده‌تر باشد.",
       },
     },
-    links: { github: "[[GitHub]]", website: "وب‌سایت", appStore: "[[App Store]]", googlePlay: "[[Google Play]]" },
+    links: { github: "[[GitHub]]", nuget: "[[NuGet]]", npm: "[[npm]]", playground: "امتحان آنلاین", website: "وب‌سایت", appStore: "[[App Store]]", googlePlay: "[[Google Play]]" },
     opensInNewTab: "در زبانه‌ی جدید باز می‌شود",
     rasterCaption: "رستر نمایشی با طیف رنگی NDVI؛ داده‌ی واقعی پروژه نیست.",
     rasterClasses: {
@@ -349,6 +365,9 @@ export const fa = {
     feedTitle: "عرفان علیخانی: نوشته‌ها",
     otherLanguage: "خواندن به انگلیسی",
     loading: "در حال بارگذاری مقاله‌ها",
+    onThisPage: "در این صفحه",
+    more: "مقاله‌های دیگر",
+    code: { copy: "کپی کد", copied: "کد کپی شد", copyFailed: "کپی نشد. کد را انتخاب و دستی کپی کنید." },
     comingSoon: {
       badge: "به‌زودی",
       title: "نوشته‌ها در راه‌اند",

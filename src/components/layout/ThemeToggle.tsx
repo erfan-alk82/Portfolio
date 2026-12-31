@@ -9,7 +9,7 @@ import {
   resolveTheme,
   type Theme,
 } from "@/lib/theme";
-import { applyTheme, saveTheme, savedTheme } from "@/lib/theme-client";
+import { applyTheme, saveTheme, savedTheme, withThemeFade } from "@/lib/theme-client";
 
 type Props = {
   label: string;
@@ -60,8 +60,10 @@ export function ThemeToggle({ label }: Props) {
   );
 
   const handleClick = (): void => {
-    saveTheme(nextTheme(currentTheme()));
-    window.dispatchEvent(new Event(CHANGE_EVENT));
+    withThemeFade(() => {
+      saveTheme(nextTheme(currentTheme()));
+      window.dispatchEvent(new Event(CHANGE_EVENT));
+    });
   };
 
   return (
@@ -72,7 +74,7 @@ export function ThemeToggle({ label }: Props) {
       aria-pressed={theme === "dark"}
       title={label}
       data-testid="theme-toggle"
-      className="inline-flex size-11 items-center justify-center rounded-sm border border-ink/25 text-ink transition-colors duration-150 hover:border-signal hover:text-signal-deep"
+      className="inline-flex size-11 items-center justify-center rounded-sm border border-ink/25 text-ink press hover:border-signal hover:text-signal-deep"
     >
       {theme === "dark" ? (
         <Sun aria-hidden="true" className="size-4" strokeWidth={1.75} />

@@ -9,9 +9,10 @@ export type SectionId = "about" | "experience" | "skills" | "projects" | "educat
 export type NavSectionId = Exclude<SectionId, "education">;
 
 export type JobId = "sisootech" | "dinamotor" | "pantrylab" | "nadinsoft" | "unitedtech";
-export type ProjectId = "agentforge" | "geoinsight" | "pantrylab" | "factory" | "samin" | "csharp-framework";
+export type ProjectId = "agentforge" | "jobmanagement" | "tinytranslate" | "tinyasr" | "geoinsight" | "pantrylab" | "factory" | "samin" | "csharp-framework";
 export type Employment = "full-time" | "part-time";
-export type ProjectLinkKind = "github" | "website" | "appStore" | "googlePlay";
+export type License = "MIT" | "Apache-2.0";
+export type ProjectLinkKind = "github" | "nuget" | "npm" | "playground" | "website" | "appStore" | "googlePlay";
 export type CaseStudyId = "geoinsight" | "factory";
 export type SpokenLanguage = "fa" | "en";
 export type LanguageLevel = "native" | "intermediate";
@@ -53,8 +54,9 @@ export interface ProjectFacts {
   id: ProjectId;
   /** Product name in Latin script; when absent, ProjectCopy.name is used. */
   name?: string;
-  /** Omitted for the owner's own open-source work. */
+  /** Omitted for the owner's own open-source work, which has a license instead. */
   company?: string;
+  license?: License;
   /** Omitted when the owner has not given project dates. */
   period?: StepFacts;
   stack: readonly string[];
@@ -171,6 +173,11 @@ export interface BlogCopy {
   /** Link to the other language's version of a post. */
   otherLanguage: string;
   loading: string;
+  /** Heading of the list of sections beside an article. */
+  onThisPage: string;
+  /** Heading of the other articles below an article. */
+  more: string;
+  code: { copy: string; copied: string; copyFailed: string };
   /** Shown instead of the blog while it is switched off (lib/features.ts). */
   comingSoon: { badge: string; title: string; body: Rich; metaTitle: string; description: string };
 }
@@ -214,7 +221,7 @@ export interface SiteCopy {
     title: string;
     stackLabel: string;
     /** Shown where other projects name their company. */
-    openSource: string;
+    openSource: Record<License, Rich>;
     items: Record<ProjectId, ProjectCopy>;
     links: Record<ProjectLinkKind, string>;
     opensInNewTab: string;

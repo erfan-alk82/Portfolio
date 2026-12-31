@@ -9,6 +9,7 @@ import { languageAlternates, siteUrl } from "@/lib/site";
 import { ComingSoon } from "@/components/blog/ComingSoon";
 import { PostList, PostListSkeleton } from "@/components/blog/PostList";
 import { RssLink } from "@/components/blog/RssLink";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -66,11 +67,13 @@ export default async function BlogIndexPage({ params }: PageProps<"/[locale]/blo
     return (
       <>
         <SiteHeader locale={locale} copy={copy} path={PATH} />
-        <main id="main" tabIndex={-1} className="outline-none">
-          <div className="mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28">
-            <ComingSoon locale={locale} copy={copy} />
-          </div>
-        </main>
+        <PageTransition>
+          <main id="main" tabIndex={-1} className="outline-none">
+            <div className="mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28">
+              <ComingSoon locale={locale} copy={copy} />
+            </div>
+          </main>
+        </PageTransition>
         <SiteFooter copy={copy} />
       </>
     );
@@ -79,26 +82,28 @@ export default async function BlogIndexPage({ params }: PageProps<"/[locale]/blo
   return (
     <>
       <SiteHeader locale={locale} copy={copy} path={PATH} />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <div className="mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28">
-          <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-            <div className="flex flex-col gap-4">
-              <h1 className="display text-section font-extrabold text-ink">{copy.blog.title}</h1>
-              <p className="measure text-xl text-ink-soft">
-                <Rich text={copy.blog.intro} />
-              </p>
-            </div>
-            <div className="shrink-0">
-              <RssLink locale={locale} copy={copy.blog} />
-            </div>
-          </header>
-          <section aria-label={copy.blog.listLabel} className="mt-10 lg:mt-12">
-            <Suspense fallback={<PostListSkeleton label={copy.blog.loading} />}>
-              <PostList locale={locale} copy={copy} />
-            </Suspense>
-          </section>
-        </div>
-      </main>
+      <PageTransition>
+        <main id="main" tabIndex={-1} className="outline-none">
+          <div className="mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28">
+            <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
+              <div className="flex flex-col gap-4">
+                <h1 className="display text-section font-extrabold text-ink">{copy.blog.title}</h1>
+                <p className="measure text-xl text-ink-soft">
+                  <Rich text={copy.blog.intro} />
+                </p>
+              </div>
+              <div className="shrink-0">
+                <RssLink locale={locale} copy={copy.blog} />
+              </div>
+            </header>
+            <section aria-label={copy.blog.listLabel} className="mt-10 lg:mt-12">
+              <Suspense fallback={<PostListSkeleton label={copy.blog.loading} />}>
+                <PostList locale={locale} copy={copy} />
+              </Suspense>
+            </section>
+          </div>
+        </main>
+      </PageTransition>
       <SiteFooter copy={copy} />
       <JsonLd
         data={blogJsonLd({

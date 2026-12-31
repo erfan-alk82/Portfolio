@@ -93,6 +93,8 @@ export default async function LocaleLayout({
       lang={locale}
       dir={directionOf(locale)}
       className={fontVariables}
+      // Smooth scrolling is for links within a page; Next must jump when the page itself changes.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

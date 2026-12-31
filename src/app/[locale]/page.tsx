@@ -4,6 +4,7 @@ import { getCopy } from "@/content";
 import { isLocale } from "@/i18n/config";
 import { languageAlternates, siteUrl } from "@/lib/site";
 import { PersonJsonLd } from "@/components/layout/PersonJsonLd";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { About } from "@/components/sections/About";
@@ -30,17 +31,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <SiteHeader locale={locale} copy={copy} />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
-          <Hero locale={locale} copy={copy} />
-          <About copy={copy} />
-          <Experience locale={locale} copy={copy} />
-          <Skills locale={locale} copy={copy} />
-          <Projects locale={locale} copy={copy} />
-          <Education locale={locale} copy={copy} />
-        </div>
-        <Contact locale={locale} copy={copy} />
-      </main>
+      <PageTransition>
+        <main id="main" tabIndex={-1} className="outline-none">
+          <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
+            <Hero locale={locale} copy={copy} />
+            <About copy={copy} />
+            <Experience locale={locale} copy={copy} />
+            <Skills locale={locale} copy={copy} />
+            <Projects locale={locale} copy={copy} />
+            <Education locale={locale} copy={copy} />
+          </div>
+          <Contact locale={locale} copy={copy} />
+        </main>
+      </PageTransition>
       <SiteFooter copy={copy} />
       <PersonJsonLd locale={locale} />
     </>

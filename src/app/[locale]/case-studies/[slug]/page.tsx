@@ -18,6 +18,7 @@ import { languageAlternates, siteUrl } from "@/lib/site";
 import { CaseStudyJsonLd } from "@/components/case-study/CaseStudyJsonLd";
 import { FactoryDiagram } from "@/components/case-study/FactoryDiagram";
 import { GeoDiagram } from "@/components/case-study/GeoDiagram";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Rich } from "@/components/ui/Rich";
@@ -207,78 +208,80 @@ export default async function CaseStudyPage({
         copy={copy}
         path={`/case-studies/${study.slug}`}
       />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <article className="mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28">
-          <Link
-            href={`/${locale}#projects`}
-            className="link-signal inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
-          >
-            <ArrowLeft
-              aria-hidden="true"
-              className="size-4 rtl:rotate-180"
-              strokeWidth={1.75}
-            />
-            {copy.caseStudies.backToProjects}
-          </Link>
-          <header className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="flex flex-col gap-5 lg:col-span-8">
-              <p className="text-sm font-semibold text-hydro">
-                <Rich text={item.kind} />
-              </p>
-              <h1 className="display text-hero font-extrabold text-ink">
-                <Rich text={item.title} />
-              </h1>
-              <p className="measure text-xl text-ink-soft">
-                <Rich text={item.intro} />
-              </p>
-            </div>
-            <div className="lg:col-span-4">
-              <Facts locale={locale} study={study} copy={copy} />
-            </div>
-          </header>
-
-          <div className="mt-16 grid gap-12 border-t border-ink pt-12 lg:grid-cols-12">
-            <div className="flex flex-col gap-10 lg:col-span-6">
-              <Sections item={item} />
-              <p className="measure border-s-2 border-contour ps-4 text-base text-ink-soft">
-                <Rich text={item.confidentiality} />
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              {study.id === "geoinsight" ? (
-                <GeoDiagram copy={copy.caseStudies.items.geoinsight.diagram} />
-              ) : (
-                <FactoryDiagram copy={copy.caseStudies.items.factory.diagram} />
-              )}
-            </div>
-          </div>
-
-          <nav
-            aria-label={copy.caseStudies.label}
-            className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-ink pt-10"
-          >
-            {other ? (
-              <Link
-                href={`/${locale}/case-studies/${other.slug}`}
-                className="group flex flex-col gap-1"
-              >
-                <span className="text-sm text-ink-soft">
-                  {copy.caseStudies.other}
-                </span>
-                <span className="text-2xl font-bold text-ink group-hover:text-signal-deep">
-                  <Rich text={copy.caseStudies.items[other.id].title} />
-                </span>
-              </Link>
-            ) : null}
+      <PageTransition>
+        <main id="main" tabIndex={-1} className="outline-none">
+          <article className="mx-auto max-w-[90rem] px-5 pt-10 pb-20 sm:px-8 lg:px-12 lg:pt-16 lg:pb-28">
             <Link
-              href={`/${locale}#contact`}
-              className="inline-flex min-h-12 items-center rounded-sm bg-ink px-6 font-semibold text-paper transition-colors duration-150 hover:bg-signal-deep"
+              href={`/${locale}#projects`}
+              className="link-signal inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
             >
-              {copy.hero.primaryAction}
+              <ArrowLeft
+                aria-hidden="true"
+                className="size-4 rtl:rotate-180"
+                strokeWidth={1.75}
+              />
+              {copy.caseStudies.backToProjects}
             </Link>
-          </nav>
-        </article>
-      </main>
+            <header className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="flex flex-col gap-5 lg:col-span-8">
+                <p className="text-sm font-semibold text-hydro">
+                  <Rich text={item.kind} />
+                </p>
+                <h1 className="display text-hero font-extrabold text-ink">
+                  <Rich text={item.title} />
+                </h1>
+                <p className="measure text-xl text-ink-soft">
+                  <Rich text={item.intro} />
+                </p>
+              </div>
+              <div className="lg:col-span-4">
+                <Facts locale={locale} study={study} copy={copy} />
+              </div>
+            </header>
+
+            <div className="mt-16 grid gap-12 border-t border-ink pt-12 lg:grid-cols-12">
+              <div className="flex flex-col gap-10 lg:col-span-6">
+                <Sections item={item} />
+                <p className="measure border-s-2 border-contour ps-4 text-base text-ink-soft">
+                  <Rich text={item.confidentiality} />
+                </p>
+              </div>
+              <div className="lg:col-span-6">
+                {study.id === "geoinsight" ? (
+                  <GeoDiagram copy={copy.caseStudies.items.geoinsight.diagram} />
+                ) : (
+                  <FactoryDiagram copy={copy.caseStudies.items.factory.diagram} />
+                )}
+              </div>
+            </div>
+
+            <nav
+              aria-label={copy.caseStudies.label}
+              className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-ink pt-10"
+            >
+              {other ? (
+                <Link
+                  href={`/${locale}/case-studies/${other.slug}`}
+                  className="group flex flex-col gap-1"
+                >
+                  <span className="text-sm text-ink-soft">
+                    {copy.caseStudies.other}
+                  </span>
+                  <span className="text-2xl font-bold text-ink group-hover:text-signal-deep">
+                    <Rich text={copy.caseStudies.items[other.id].title} />
+                  </span>
+                </Link>
+              ) : null}
+              <Link
+                href={`/${locale}#contact`}
+                className="inline-flex min-h-12 items-center rounded-sm bg-ink px-6 font-semibold text-paper transition-colors duration-150 hover:bg-signal-deep"
+              >
+                {copy.hero.primaryAction}
+              </Link>
+            </nav>
+          </article>
+        </main>
+      </PageTransition>
       <SiteFooter copy={copy} />
       <CaseStudyJsonLd
         locale={locale}

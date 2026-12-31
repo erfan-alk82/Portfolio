@@ -66,7 +66,7 @@ function JobEntry({ job, isLast, locale, copy }: JobEntryProps) {
       </p>
       {/* The route: a line along the inline-start edge with a waypoint per role. */}
       <article
-        className={`relative border-s-2 border-dashed border-rule ps-8 ${isLast ? "pb-2" : "pb-14"}`}
+        className={`route-progress relative border-s-2 border-dashed border-rule ps-8 ${isLast ? "pb-2" : "pb-14"}`}
       >
         <span
           aria-hidden="true"

@@ -4,6 +4,7 @@ import type { SiteCopy } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { postPath } from "@/lib/blog/seo";
 import { listPublished } from "@/server/blog/queries";
+import { FORWARD } from "@/components/layout/PageTransition";
 import { Rich } from "@/components/ui/Rich";
 import { PostDates } from "./PostDates";
 
@@ -42,6 +43,7 @@ export async function PostList({ locale, copy }: Props) {
               <h2 className={`font-bold text-balance text-ink ${index === 0 ? LATEST_TITLE : "text-2xl"}`}>
                 <Link
                   href={postPath(locale, item.slug)}
+                  transitionTypes={FORWARD}
                   className="transition-colors duration-150 after:absolute after:inset-0 group-hover:text-signal-deep"
                 >
                   <Rich text={item.title} />
@@ -50,7 +52,7 @@ export async function PostList({ locale, copy }: Props) {
               {item.description ? <p className={`measure text-ink-soft ${index === 0 ? "text-lg" : ""}`}>{item.description}</p> : null}
               <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline decoration-signal/85 decoration-[1.5px] underline-offset-[0.22em]">
                 {copy.blog.readMore}
-                <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" strokeWidth={1.75} />
+                <ArrowRight className="arrow-forward size-4 rtl:rotate-180" strokeWidth={1.75} />
               </span>
             </div>
           </article>
@@ -60,18 +62,22 @@ export async function PostList({ locale, copy }: Props) {
   );
 }
 
-/** One entry with the shape of the newest article, so nothing jumps when the list arrives. */
+/** Entries that fit the first screen, shaped like the real ones, so nothing jumps when the list arrives. */
+const SKELETON_TITLES = ["h-10", "h-7", "h-7"];
+
 export function PostListSkeleton({ label }: { label: string }) {
   return (
     <div role="status" aria-label={label} className="border-t-2 border-ink">
-      <div className={`${ENTRY} border-b border-rule`}>
-        <div className="skeleton my-1 h-4 w-32 md:col-span-3" />
-        <div className="flex flex-col gap-3 md:col-span-9">
-          <div className="skeleton h-10 w-3/4" />
-          <div className="skeleton h-14 w-full max-w-xl" />
-          <div className="skeleton h-5 w-32" />
+      {SKELETON_TITLES.map((title, index) => (
+        <div key={index} className={`${ENTRY} border-b border-rule`}>
+          <div className="skeleton my-1 h-4 w-32 md:col-span-3" />
+          <div className="flex flex-col gap-3 md:col-span-9">
+            <div className={`skeleton w-3/4 ${title}`} />
+            <div className="skeleton h-14 w-full max-w-xl" />
+            <div className="skeleton h-5 w-32" />
+          </div>
         </div>
-      </div>
+      ))}
     </div>
   );
 }

@@ -16,15 +16,13 @@ cv:
     professional_summary:
       - >-
         AI Systems Engineer and Software Engineer with over five years of
-        experience building web and mobile applications, enterprise platforms,
-        and backend services. Creator of AgentForge, an open-source, local-first
-        platform for orchestrating teams of AI agents, built with Python,
-        FastAPI, React, and Rust. Brings a distributed-systems background to AI
-        engineering: ASP.NET Core microservices, event-driven architecture,
-        CQRS, and search and data systems with Kafka, Redis, Elasticsearch, and
-        SQL Server, across enterprise GIS, finance, factory production, and
-        AI-powered consumer applications. Focused on AI systems that are
-        observable, safe to operate, and maintainable.
+        experience in web, mobile, and backend development. Creator of
+        AgentForge, a local-first platform for orchestrating teams of AI agents,
+        and of three other open-source projects. Brings a background in
+        distributed systems with ASP.NET Core, Kafka, Redis, and Elasticsearch,
+        across enterprise GIS, finance, factory production, and consumer apps.
+        Focused on AI systems that are observable, safe to operate, and
+        maintainable.
 
     open_source:
       - name: "AgentForge - Multi-Agent AI Orchestration Platform"
@@ -34,28 +32,47 @@ cv:
           [github.com/erfan-alk82/AgentForge](https://github.com/erfan-alk82/AgentForge)
         highlights:
           - >-
-            Building a local-first platform that coordinates teams of AI agents,
-            with a Python and FastAPI backend, a React and TypeScript console,
-            and optional Rust accelerators exposed through PyO3.
+            Local-first platform that coordinates teams of AI agents (planner,
+            executor, reviewer), with a Python and FastAPI backend, a React
+            console, and optional Rust accelerators.
           - >-
-            Multi-agent workflows with planner, executor, and reviewer roles,
-            task delegation, parallel branches, a visual graph editor, and live
-            run streaming over Server-Sent Events.
-          - >-
-            Provider-neutral model layer for OpenAI-compatible APIs, Anthropic,
-            and local models through Ollama, with model routing, tier
-            escalation, and token and cost budgets.
+            Works with OpenAI-compatible APIs, Anthropic, and local models
+            through Ollama, with model routing and token and cost budgets.
           - >-
             Human-in-the-loop safety: file changes, shell commands, and GitHub
-            actions need approval by default, with per-tool permissions for MCP
-            servers, command rules, and an audit log.
+            actions need approval by default, and an audit log records them.
+
+      - name: "JobManagement - Background Jobs for .NET"
+        date: "2026-02 to Present"
+        summary: >-
+          Creator. NuGet package, Apache-2.0.
+          [github.com/erfan-alk82/JobManagement](https://github.com/erfan-alk82/JobManagement)
+        highlights:
           - >-
-            Persistent workspace memory for agents, and an evaluation harness
-            that compares models on success, cost, and time.
+            C# library for background and recurring jobs with priorities,
+            retries, and crash recovery, stored in PostgreSQL or SQL Server.
+
+      - name: "TinyTranslate.js - On-Device Translation SDK"
+        date: "2026-12 to Present"
+        summary: >-
+          Creator. npm package, Apache-2.0.
+          [github.com/erfan-alk82/TinyTranslate.js](https://github.com/erfan-alk82/TinyTranslate.js)
+        highlights:
           - >-
-            Rust workspace search measured 5 to 6.5 times faster than the Python
-            engine on rare-match full scans, with tests that keep both engines'
-            results identical.
+            TypeScript SDK and React hook for private, in-browser translation
+            between 82 languages, built on the open-source TinyTranslate engine
+            (WebAssembly).
+
+      - name: "TinyASR.js - On-Device Speech-to-Text SDK"
+        date: "2026-12 to Present"
+        summary: >-
+          Creator. npm package, Apache-2.0.
+          [github.com/erfan-alk82/TinyASR.js](https://github.com/erfan-alk82/TinyASR.js)
+        highlights:
+          - >-
+            TypeScript SDK and React hook for transcribing files and live speech
+            in the browser in 75 languages, built on the open-source TinyASR
+            engine (WebAssembly).
 
     experience:
       - company: Sisootech
@@ -156,13 +173,13 @@ cv:
       - label: AI Systems
         details: Multi-Agent Orchestration, LLM Integration, Tool Calling, Model Context Protocol (MCP), Human-in-the-Loop Approvals, Agent Memory, Model Routing, LLM Evaluation, Ollama
       - label: Backend Development
-        details: C#, .NET, ASP.NET Core, ASP.NET Web API, Python, FastAPI, CQRS, Ocelot, AutoMapper, Microservices, Event-Driven Architecture
+        details: C#, .NET, ASP.NET Core, ASP.NET Web API, Python, FastAPI, Entity Framework Core, CQRS, Ocelot, AutoMapper, Microservices, Event-Driven Architecture
       - label: Frontend Development
-        details: JavaScript, TypeScript, React, Next.js, Vue, Vite, TanStack, Zustand, Material UI (MUI)
+        details: JavaScript, TypeScript, React, Next.js, Vue, Vite, TanStack, Zustand, Material UI (MUI), WebAssembly
       - label: Mobile Development
         details: React Native, Expo
       - label: Data & Messaging
-        details: SQL Server, Elasticsearch, Redis, Apache Kafka
+        details: SQL Server, PostgreSQL, Elasticsearch, Redis, Apache Kafka
       - label: DevOps & Tools
         details: Docker, Git
       - label: Architecture & Engineering
@@ -173,27 +190,15 @@ cv:
         date: "2025-08 to Present"
         highlights:
           - >-
-            Enterprise GIS and geospatial analytics platform for land
-            assessment and environmental monitoring.
-          - >-
-            Supports advanced search and analysis of satellite-derived
-            environmental indicators.
-          - >-
-            Technology stack includes ASP.NET Core, Elasticsearch, Redis,
-            Kafka, and SQL Server.
+            Enterprise GIS platform for land assessment and environmental
+            monitoring, with advanced search over satellite-derived indicators.
 
       - name: PantryLab
         date: "2024-09 to 2026-10"
         highlights:
           - >-
-            Household management application for shopping, inventory,
-            food-waste reduction, and household finances.
-          - >-
-            Includes AI-powered image recognition for refrigerator
-            inventory management.
-          - >-
-            Website, iOS, and Android apps built with Next.js, React Native,
-            and Expo. [Website](https://pantrylab.net/),
+            Household management website and mobile apps with AI-powered image
+            recognition for fridge inventory. [Website](https://pantrylab.net/),
             [App Store](https://apps.apple.com/us/app/pantry-lab/id6740086525),
             [Google Play](https://play.google.com/store/apps/details?id=pantry.lab).
 
@@ -201,21 +206,15 @@ cv:
         date: "2023-10 to 2026-11"
         highlights:
           - >-
-            Application that manages factory production lines end to end:
-            machines, production, staff scheduling, and warehouse.
-          - >-
-            Led its front-end development as Front-end Team Lead.
+            Application that manages factory production lines end to end. Led its
+            front-end development.
 
       - name: Samin - Integrated Management System of Financial Institutions
         highlights:
           - >-
-            Integrated management system for financial institutions at
-            Nadin Soft, built with the latest version of Vue.js at the time.
-          - >-
-            Developed a dynamic form builder that significantly accelerated
-            development and streamlined the process.
-          - >-
-            Initiated the collaboration on the Persian-components package.
+            Built with Vue.js at Nadin Soft. Developed a dynamic form builder that
+            significantly accelerated development, and initiated the collaboration
+            on the Persian-components package.
 
       - name: Fundamental Structure for C#
         highlights:
